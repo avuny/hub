@@ -90,6 +90,7 @@ One GitHub issue per task, assigned to exactly one bot. Check the assignee and t
 
 ## 8. Specs, plans, tracking
 
+- Docs map and authority order: `docs/README.md`. The product and delivery reference (`docs/00-product` to `docs/06-templates`) holds the brief, requirements, roadmap, per-issue slice digests (`docs/02-delivery/slices/`), the decision register and open decisions; this file and `.agents/` stay the agent rules.
 - Spec: `docs/spec/HUB-SPEC.md`. Where this repo deviates from it, the ADR in `docs/decisions/` wins; list of deviations in `docs/decisions/README.md`.
 - Owner decisions made after spec v2.0 and the status of its open questions: `docs/spec/DECISIONS-SINCE-V2.0.md`. Read it with the spec.
 - Every planned module already has `docs/modules/<name>/` with `SPEC.md`, `IMPLEMENTATION-PLAN.md`, `PROGRESS.md`, `TEST-PLAN.md` (stubs built from `docs/templates/`). Fill the SPEC from the linked spec section first, then build. Resume at "Next action" in PROGRESS.md; tick tasks only with evidence. Lifecycle and rules: `docs/FEATURE-TRACKING.md`. Status of all modules: `docs/features/REGISTRY.md` (update your row in the same commit). Where module code goes: `docs/templates/MODULE-LAYOUT.md`.

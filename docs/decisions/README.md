@@ -1,6 +1,6 @@
 # Decisions (ADRs)
 
-One short file per decision, numbered. A decision here wins over the spec and the core plan where they differ.
+One short file per decision, numbered. The consolidated owner-decision register (D1-D9, Q1-Q14, open items) is [../05-decisions/DECISION_REGISTER.md](../05-decisions/DECISION_REGISTER.md). A decision here wins over the spec and the core plan where they differ.
 
 | # | Title | Status |
 |---|---|---|

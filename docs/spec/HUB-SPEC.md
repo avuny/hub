@@ -1,6 +1,11 @@
 # Hub - Product Spec (v2.0)
 
-> **Read first:** this file is the v2.0 text (only this note was added). Decisions made after it, and the status of its open questions, are in [DECISIONS-SINCE-V2.0.md](DECISIONS-SINCE-V2.0.md). Where they differ, that file and the ADRs win.
+> **Read first:** this file is the v2.0 text, kept for history and detail. Decisions made after it, and the status of its open questions, are in [DECISIONS-SINCE-V2.0.md](DECISIONS-SINCE-V2.0.md). Where they differ, that file and the ADRs win. The full authority order is in [../README.md](../README.md).
+>
+> **Known stale areas in this text (2 Dec 2026 decisions):**
+> - Chat is **P1.5 (thin slice with summaries, right after P1, before kanban)**, not P3 (Q1 in DECISIONS-SINCE-V2.0). The `[P3]` tags on chat sections (5.4, 6, 6A, 7) and the phase table below are stale; MCP (section 8) stays P3.
+> - Human sign-in is **magic link only** (Q8). Prose about passwords plus OTP or choosing GitHub OAuth for sign-in is stale; GitHub OAuth comes later.
+> - The host is open: host-agnostic ports and adapters, Workers plus Durable Objects first candidate, Node fallback (D9, ADR 0007), not Node-only.
 
 
 A standalone workspace app for Khaled, his team and his coding bots:
@@ -49,12 +54,13 @@ mandatory from the start, so they are in P1, not added later):**
 |---|---|
 | P1 | Foundation: workspaces and projects (CRUD, env limits, web UI), identities (human and bot), human sign-in, **roles, permissions, role assignments, tokens, invites by email or username** (§4), activity log, REST and OpenAPI. Every later feature is built on the permission checks from this phase. |
 | P2 | Kanban board: columns, cards (issues), assignment with the required-permission rule, card page with versioned title and content (basic editor) (§3D, §3E). P2.1: scrum template (sprints, points). |
-| P3 | Chat groups: messages, mentions, cursors, digest, pinned Decisions, verifiable summaries (§5 to §7, §6A), GitHub link cards, MCP server and AI chat connectors (§8). P3.1: OAuth for MCP (§8.2). |
+| P1.5 | Thin chat slice with summaries: rooms, messages, mentions, cursors, digest, pinned Decisions, verifiable summaries (§5 to §7, §6A). Added 2 Dec 2026 (Q1); ships right after P1, before kanban. See [DECISIONS-SINCE-V2.0.md](DECISIONS-SINCE-V2.0.md). |
+| P3 | MCP server and AI chat connectors (§8). P3.1: OAuth for MCP (§8.2). |
 | P4 | Pages (Notion-style tree, versioned) and the full editor; card editor upgraded to the same editor (§3E). |
 
 Sections marked [P1] to [P4] belong to that phase. Unmarked v1.x sections
-about rooms, messages, Decisions, summaries, digest and MCP are P3 content;
-they are unchanged in intent but now sit on the P1 permission model. The
+about rooms, messages, Decisions, summaries and digest are P1.5 content, and MCP is P3
+(see the banner above); they are unchanged in intent but now sit on the P1 permission model. The
 data model (§10) is created per phase, but every table carries `workspaceId`
 from its first migration.
 
