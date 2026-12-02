@@ -5,14 +5,14 @@ One row per module. Update the row in the same commit that changes status. Statu
 | Module | Phase | Status | Issue | Spec | Progress | Tests | Notes |
 |---|---|---|---|---|---|---|---|
 | host-ports | P1 | proposed | #17, spike #18 | [SPEC](../modules/host-ports/SPEC.md) | [PROGRESS](../modules/host-ports/PROGRESS.md) | [TEST-PLAN](../modules/host-ports/TEST-PLAN.md) | owner decision D9; ports and Workers and Node adapters |
-| workspaces | P1 | proposed | #9 | [SPEC](../modules/workspaces/SPEC.md) | [PROGRESS](../modules/workspaces/PROGRESS.md) | [TEST-PLAN](../modules/workspaces/TEST-PLAN.md) | hub spec 3B, 3C, 5.1; keys: tenant |
-| projects | P1 | proposed | #9 | [SPEC](../modules/projects/SPEC.md) | [PROGRESS](../modules/projects/PROGRESS.md) | [TEST-PLAN](../modules/projects/TEST-PLAN.md) | hub spec 3C, 5.1; keys: project |
-| members-identities | P1 | proposed | #6, #10 | [SPEC](../modules/members-identities/SPEC.md) | [PROGRESS](../modules/members-identities/PROGRESS.md) | [TEST-PLAN](../modules/members-identities/TEST-PLAN.md) | hub spec 3.1, 4.1; keys: member |
-| roles | P1 | proposed | #10 | [SPEC](../modules/roles/SPEC.md) | [PROGRESS](../modules/roles/PROGRESS.md) | [TEST-PLAN](../modules/roles/TEST-PLAN.md) | hub spec 4.1, 4.2, 4.3; keys: role |
-| role-assignments | P1 | proposed | #10 | [SPEC](../modules/role-assignments/SPEC.md) | [PROGRESS](../modules/role-assignments/PROGRESS.md) | [TEST-PLAN](../modules/role-assignments/TEST-PLAN.md) | hub spec 4.1, 4.3; keys: role, member |
-| tokens | P1 | proposed | #11 | [SPEC](../modules/tokens/SPEC.md) | [PROGRESS](../modules/tokens/PROGRESS.md) | [TEST-PLAN](../modules/tokens/TEST-PLAN.md) | hub spec 4.3, 8.2; keys: token |
-| invites | P1 | proposed | #12 | [SPEC](../modules/invites/SPEC.md) | [PROGRESS](../modules/invites/PROGRESS.md) | [TEST-PLAN](../modules/invites/TEST-PLAN.md) | hub spec 4.4; keys: invite |
-| auth | P1 | proposed | #7, #8 | [SPEC](../modules/auth/SPEC.md) | [PROGRESS](../modules/auth/PROGRESS.md) | [TEST-PLAN](../modules/auth/TEST-PLAN.md) | hub spec 4, 3F; keys: (none; core auth) |
+| workspaces | P1 | planned | #9 | [SPEC](../modules/workspaces/SPEC.md) | [PROGRESS](../modules/workspaces/PROGRESS.md) | [TEST-PLAN](../modules/workspaces/TEST-PLAN.md) | hub spec 3B, 3C, 5.1; keys: tenant |
+| projects | P1 | planned | #9 | [SPEC](../modules/projects/SPEC.md) | [PROGRESS](../modules/projects/PROGRESS.md) | [TEST-PLAN](../modules/projects/TEST-PLAN.md) | hub spec 3C, 5.1; keys: project |
+| members-identities | P1 | planned | #6, #10 | [SPEC](../modules/members-identities/SPEC.md) | [PROGRESS](../modules/members-identities/PROGRESS.md) | [TEST-PLAN](../modules/members-identities/TEST-PLAN.md) | hub spec 3.1, 4.1; keys: member |
+| roles | P1 | planned | #10 | [SPEC](../modules/roles/SPEC.md) | [PROGRESS](../modules/roles/PROGRESS.md) | [TEST-PLAN](../modules/roles/TEST-PLAN.md) | hub spec 4.1, 4.2, 4.3; keys: role |
+| role-assignments | P1 | planned | #10 | [SPEC](../modules/role-assignments/SPEC.md) | [PROGRESS](../modules/role-assignments/PROGRESS.md) | [TEST-PLAN](../modules/role-assignments/TEST-PLAN.md) | hub spec 4.1, 4.3; keys: role, member |
+| tokens | P1 | planned | #11 | [SPEC](../modules/tokens/SPEC.md) | [PROGRESS](../modules/tokens/PROGRESS.md) | [TEST-PLAN](../modules/tokens/TEST-PLAN.md) | hub spec 4.3, 8.2; keys: token |
+| invites | P1 | planned | #12 | [SPEC](../modules/invites/SPEC.md) | [PROGRESS](../modules/invites/PROGRESS.md) | [TEST-PLAN](../modules/invites/TEST-PLAN.md) | hub spec 4.4; keys: invite |
+| auth | P1 | planned | #7, #8 | [SPEC](../modules/auth/SPEC.md) | [PROGRESS](../modules/auth/PROGRESS.md) | [TEST-PLAN](../modules/auth/TEST-PLAN.md) | hub spec 4, 3F; keys: (none; core auth) |
 | activity-log | P1 | proposed | #8, #9 | [SPEC](../modules/activity-log/SPEC.md) | [PROGRESS](../modules/activity-log/PROGRESS.md) | [TEST-PLAN](../modules/activity-log/TEST-PLAN.md) | hub spec 4.3, 11; keys: activity_log |
 | limits | P1 | proposed | #9 | [SPEC](../modules/limits/SPEC.md) | [PROGRESS](../modules/limits/PROGRESS.md) | [TEST-PLAN](../modules/limits/TEST-PLAN.md) | hub spec 3C; keys: (registry limits) |
 | web-shell | P1 | proposed | #13, #14, #15 | [SPEC](../modules/web-shell/SPEC.md) | [PROGRESS](../modules/web-shell/PROGRESS.md) | [TEST-PLAN](../modules/web-shell/TEST-PLAN.md) | hub spec 9; keys: (sidebar from registry) |
