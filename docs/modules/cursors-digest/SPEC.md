@@ -37,3 +37,6 @@ Screens, forms, copy keys (en and ar), empty and error states, RTL notes. Write 
 Numbered AC1, AC2, ... Each one maps to a test in TEST-PLAN.md.
 ## 10. Open decisions
 Decision, recommended default, status (open / confirmed by Khaled with date). Do not block on an open one unless it says so.
+
+## Realtime
+Cursors and digests are the catch-up path after a WebSocket reconnect; they do not replace the live socket. See `docs/modules/chat/SPEC.md` and D8.

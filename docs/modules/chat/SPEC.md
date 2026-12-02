@@ -37,3 +37,6 @@ Screens, forms, copy keys (en and ar), empty and error states, RTL notes. Write 
 Numbered AC1, AC2, ... Each one maps to a test in TEST-PLAN.md.
 ## 10. Open decisions
 Decision, recommended default, status (open / confirmed by Khaled with date). Do not block on an open one unless it says so.
+
+## WebSocket requirement (hard, owner decision D8)
+Chat is real time over WebSockets. Required: an authenticated WebSocket endpoint on the Node server (same session or scoped `brm_` token auth as REST; the token's scopes decide which rooms and which events it receives, `read_all` vs `read_mentioned`); server push of new messages, mentions, decisions and summary updates; a tenant and room check on connect and on every event (no cross-tenant events); reconnect with a "since message id" catch-up through REST or the socket so nothing is lost; heartbeat and clean close on token revoke or expiry. REST endpoints remain for history and simple writes. Polling alone does not meet the requirement. Contracts define the socket message shapes in `packages/contracts` like any other schema. Acceptance criteria and tests for connect, auth failure, scope filtering, tenant isolation and reconnect catch-up belong in this module's SPEC and TEST-PLAN.

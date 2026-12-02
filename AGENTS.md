@@ -47,7 +47,8 @@ There is no `apps/mobile` in v1 (spec 3A). Do not create it.
 11. **No hard-coded user-facing strings.** English and Arabic from day one. RTL-safe CSS (logical properties: `ps-`, `pe-`, `ms-`, `me-`, `start`, `end`). Run the RTL check by eye for new screens.
 12. **Shipped event names are never renamed or removed** (`packages/contracts/events.lock.json`). Removing or renaming a permission action removes its grants from roles: say so in the PR.
 13. **Bot names are numbers only** (`Avuny-Bot-00x`): in commits, issues, PRs and docs. No product or tool names for bots.
-14. **Tests with every change.** Unit tests for pure code and services (fakes for ports); route integration tests against the real test database for every endpoint. Isolation tests (sibling project, other tenant) come before the feature code for permission work.
+14. **Chat is WebSocket based** (owner decision, 2 Dec): the API is a long-lived Node server; do not design chat around polling or Workers-only APIs. See `docs/modules/chat/SPEC.md`.
+15. **Tests with every change.** Unit tests for pure code and services (fakes for ports); route integration tests against the real test database for every endpoint. Isolation tests (sibling project, other tenant) come before the feature code for permission work.
 
 ## 5. Commands (run from the repo root)
 

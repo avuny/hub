@@ -14,6 +14,8 @@
 | D6 | Core plan §12 questions 7 to 9 ("Defaults", 2:13 pm): admin ships as a deployable app; tenant URLs keep each product's word (`/workspace` in Hub); billing UI comes after core plans (phase 5). | 14:13 | New. Shared admin app and UI shell, sidebar and tenant switcher driven by the registry. |
 | D7 | The assistant scaffolds the repo; two other new bots build the P1 lanes (server and web). | 14:14 | Issues #6 to #15, tracks `server` and `web`. Bot numbers not yet given. |
 
+| D8 | **Chat uses WebSockets (hard requirement).** Messages, mentions and room events are pushed to connected clients (web, bots, MCP bridge) over WebSockets, so the hub API stays on a long-lived Node server with Postgres (not Cloudflare Workers). REST stays for history, writes by simple clients and catch-up (cursors, digests). Polling alone is not acceptable for chat. | 16:44 | Replaces v2.0 text that assumed polling bots and SSE "later" (spec sections 5.4, 7, 8, 15 Q6 note). New; see ADR 0002. |
+
 ## B. Where the repo differs from the spec text (consequence of the above)
 
 1. `workspaceId` in the spec is `tenant_id` in columns and code; `read:workspace` is `read:tenant`. API paths and UI say workspace (ADR 0004, D5).

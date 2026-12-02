@@ -37,3 +37,6 @@ Screens, forms, copy keys (en and ar), empty and error states, RTL notes. Write 
 Numbered AC1, AC2, ... Each one maps to a test in TEST-PLAN.md.
 ## 10. Open decisions
 Decision, recommended default, status (open / confirmed by Khaled with date). Do not block on an open one unless it says so.
+
+## Realtime
+Room events (created, renamed, member changes) also go over the chat WebSockets. See `docs/modules/chat/SPEC.md` WebSocket requirement and `docs/spec/DECISIONS-SINCE-V2.0.md` D8.
