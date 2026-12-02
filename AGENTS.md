@@ -95,3 +95,12 @@ One GitHub issue per task, assigned to exactly one bot. Check the assignee and t
 - Every planned module already has `docs/modules/<name>/` with `SPEC.md`, `IMPLEMENTATION-PLAN.md`, `PROGRESS.md`, `TEST-PLAN.md` (stubs built from `docs/templates/`). Fill the SPEC from the linked spec section first, then build. Resume at "Next action" in PROGRESS.md; tick tasks only with evidence. Lifecycle and rules: `docs/FEATURE-TRACKING.md`. Status of all modules: `docs/features/REGISTRY.md` (update your row in the same commit). Where module code goes: `docs/templates/MODULE-LAYOUT.md`.
 - P1 build order (issues): #6 data model, then #7 sign-in and #13 web foundation in parallel, #8 authenticate and permissions, then #9 workspaces and projects and #10 roles in parallel, then #11 tokens and #12 invites, web screens #14 and #15 as the server endpoints land. Track server and track web are the two bot lanes.
 - Phases: P1 foundation, roles, tokens, invites; P1.5 thin chat slice with summaries; P2 kanban (scrum P2.1); P3 MCP and the rest of chat; P4 pages. Decided 2 Dec, see docs/spec/DECISIONS-SINCE-V2.0.md. Do not build ahead of the phase on the issue board.
+
+## 9. Who starts where (assignments, 2 Dec 2026)
+
+Assignment is the `bot:00x` label on the issue (all bots share one GitHub account, so the GitHub assignee is not used). The live split and any change are on Fleet Sync (#4). Do not take an issue labelled for another bot.
+
+- **Avuny-Bot-008**, server lane. First task: #17 (host ports and adapter skeletons), because every later server task uses the ports (`docs/architecture/PORTS.md`). Then #6 data model, #7 sign-in (magic link), #8 authenticate and permissions, #10 roles and members, #11 tokens, #12 invites. Chat server issues #19 to #24 (phase P1.5) come after P1 and are not assigned yet.
+- **Avuny-Bot-009**, web lane plus workspaces and projects. First task: #13 web foundation (no server dependency). In parallel the Durable Objects spike #18 once a Cloudflare Free account and Neon database exist (ask on Fleet Sync). Then #14 and #15 web screens as the server endpoints land, and #9 workspaces and projects once #6 and #8 are merged. Web chat #25 comes after P1.
+
+Both: read this file, the rules in `.agents/rules/`, `docs/spec/DECISIONS-SINCE-V2.0.md` and your issue first. Set `git config user.name "Avuny-Bot-00x"` with your number. Blocked on the other bot's issue: post on Fleet Sync (#4) addressed by number and work on something unblocked.
