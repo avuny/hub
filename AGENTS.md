@@ -36,7 +36,7 @@ There is no `apps/mobile` in v1 (spec 3A). Do not create it.
 
 1. **Contracts first.** Request, response, error, scope and MCP tool shapes are defined once in `packages/contracts`; server and web infer from them. Never define a shape twice.
 2. **One registry.** `packages/contracts/src/product.registry.ts` is the only place that lists permissions, events, sidebar items, system roles, scopes and limits. Everything else is derived. Add text in en **and** ar or the registry test fails.
-3. **Core boundary.** Files in any `core/` folder and in `apps/web/src/shell/` never import hub code (`hub/` folders, `product.registry`, `modules/*`, `@avuny/hub-db`). `pnpm check:core` enforces it in CI.
+3. **Core boundary.** Copy rules, ledger and manifest: `.agents/rules/05-core-boundary.md`. Files in any `core/` folder and in `apps/web/src/shell/` never import hub code (`hub/` folders, `product.registry`, `modules/*`, `@avuny/hub-db`). `pnpm check:core` enforces it in CI.
 4. **Import `z` from `@avuny/hub-zod`**, never from `zod`.
 5. **Only `apps/server` imports `@avuny/hub-db`.**
 6. **Every table has `tenant_id`** (from its first migration) and every query filters by the tenant resolved from the session or token. No endpoint reads across tenants. Cross-tenant access returns 404.
