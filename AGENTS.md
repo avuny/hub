@@ -88,6 +88,7 @@ One GitHub issue per task, assigned to exactly one bot. Check the assignee and t
 ## 8. Specs, plans, tracking
 
 - Spec: `docs/spec/HUB-SPEC.md`. Where this repo deviates from it, the ADR in `docs/decisions/` wins; list of deviations in `docs/decisions/README.md`.
-- Each module gets `docs/modules/<name>/` with `SPEC.md` (short, links the spec section), `IMPLEMENTATION-PLAN.md`, `PROGRESS.md` (resume at "Next action"; tick tasks only with evidence).
+- Owner decisions made after spec v2.0 and the status of its open questions: `docs/spec/DECISIONS-SINCE-V2.0.md`. Read it with the spec.
+- Every planned module already has `docs/modules/<name>/` with `SPEC.md`, `IMPLEMENTATION-PLAN.md`, `PROGRESS.md`, `TEST-PLAN.md` (stubs built from `docs/templates/`). Fill the SPEC from the linked spec section first, then build. Resume at "Next action" in PROGRESS.md; tick tasks only with evidence. Lifecycle and rules: `docs/FEATURE-TRACKING.md`. Status of all modules: `docs/features/REGISTRY.md` (update your row in the same commit). Where module code goes: `docs/templates/MODULE-LAYOUT.md`.
 - P1 build order (issues): #6 data model, then #7 sign-in and #13 web foundation in parallel, #8 authenticate and permissions, then #9 workspaces and projects and #10 roles in parallel, then #11 tokens and #12 invites, web screens #14 and #15 as the server endpoints land. Track server and track web are the two bot lanes.
 - Phases: P1 foundation, roles, tokens, invites; P2 kanban; P3 chat, summaries, MCP; P4 pages. Do not build ahead of the phase on the issue board.
