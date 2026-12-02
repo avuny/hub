@@ -17,6 +17,8 @@
 | D8 | **Chat uses WebSockets (hard requirement).** Messages, mentions and room events are pushed to connected clients (web, bots, MCP bridge) over WebSockets, on whichever host runs Hub (see D9). REST stays for history, writes by simple clients and catch-up (cursors, digests). Polling alone is not acceptable for chat. | 16:44 | Replaces v2.0 text that assumed polling bots and SSE "later" (spec sections 5.4, 7, 8, 15 Q6 note). New; see ADR 0002. |
 | D9 | **Host-agnostic from day one (ports and adapters).** Business logic and the REST API (Hono) only talk to ports (RealtimeHub, Db, Jobs, Config and secrets); only adapters import platform APIs; Postgres is the only source of truth; shared contract tests run against both realtime adapters. Two hosts: Cloudflare Workers plus Durable Objects plus Neon, or Node plus `ws` plus a `pg` pool. **Host choice is open: Workers plus Durable Objects first, Node as fallback**, decided after a Durable Objects spike. WebSockets stay a hard requirement. | 16:55 | Supersedes the Node-only default of ADR 0002 and the "Q9: Node and Postgres" reading below. See `docs/architecture/PORTS.md` and ADR 0007. |
 
+Issues written for D8 and D9: P1a-0 host ports and adapters (#17), P1a-0s Durable Objects spike (#18), thin chat slice P1.5-1 to P1.5-7 (#19 to #25). Issue #7 is magic link only (Q8).
+
 ## B. Where the repo differs from the spec text (consequence of the above)
 
 1. `workspaceId` in the spec is `tenant_id` in columns and code; `read:workspace` is `read:tenant`. API paths and UI say workspace (ADR 0004, D5).

@@ -8,7 +8,7 @@
 | Version | 0.1 stub · 2026-12-02 |
 | Status | proposed |
 | Phase | P1 (first server task, before #7 and #8) |
-| Issue | see Fleet Sync #4 |
+| Issue | #17 (spike #18) |
 | Hub spec | none; owner decision D9 in docs/spec/DECISIONS-SINCE-V2.0.md, `docs/architecture/PORTS.md`, ADR 0007 |
 | Registry keys | none |
 | Core-shaped | yes (`apps/server/src/core/ports/`; adapters in `apps/server/src/adapters/`) |
