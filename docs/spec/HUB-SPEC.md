@@ -1,5 +1,8 @@
 # Hub - Product Spec (v2.0)
 
+> **Read first:** this file is the v2.0 text (only this note was added). Decisions made after it, and the status of its open questions, are in [DECISIONS-SINCE-V2.0.md](DECISIONS-SINCE-V2.0.md). Where they differ, that file and the ADRs win.
+
+
 A standalone workspace app for Khaled, his team and his coding bots:
 workspaces, projects with a kanban or scrum board, cards that are versioned
 pages, chat groups with verifiable summaries, and roles, permissions and

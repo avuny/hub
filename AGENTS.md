@@ -47,7 +47,9 @@ There is no `apps/mobile` in v1 (spec 3A). Do not create it.
 11. **No hard-coded user-facing strings.** English and Arabic from day one. RTL-safe CSS (logical properties: `ps-`, `pe-`, `ms-`, `me-`, `start`, `end`). Run the RTL check by eye for new screens.
 12. **Shipped event names are never renamed or removed** (`packages/contracts/events.lock.json`). Removing or renaming a permission action removes its grants from roles: say so in the PR.
 13. **Bot names are numbers only** (`Avuny-Bot-00x`): in commits, issues, PRs and docs. No product or tool names for bots.
-14. **Tests with every change.** Unit tests for pure code and services (fakes for ports); route integration tests against the real test database for every endpoint. Isolation tests (sibling project, other tenant) come before the feature code for permission work.
+14. **Chat is WebSocket based** (owner decision D8, hard requirement): no polling-only chat. Realtime goes through the `RealtimeHub` port. See `docs/modules/chat/SPEC.md`.
+15. **Host-agnostic: ports and adapters** (owner decision D9, ADR 0007). Business logic and routes (Hono) talk only to ports (`apps/server/src/core/ports/`: RealtimeHub, Db, Jobs, Config and secrets, EmailSender, RateLimiter). Only `apps/server/src/adapters/{workers,node}/` may import platform APIs (`cloudflare:workers`, `ws`, `pg`, `node:*`, `process.env` or Worker `env`). Postgres is the only source of truth; realtime state must be rebuildable from it. Port changes need a contract test that passes on both adapters. Details: `docs/architecture/PORTS.md`.
+16. **Tests with every change.** Unit tests for pure code and services (fakes for ports); route integration tests against the real test database for every endpoint. Isolation tests (sibling project, other tenant) come before the feature code for permission work.
 
 ## 5. Commands (run from the repo root)
 
@@ -71,6 +73,7 @@ Low-memory boxes: `pnpm turbo typecheck lint test --concurrency=2` (parallel `ts
 
 | You are asked to | Open |
 |---|---|
+| Add or change a port, adapter or host entry | `docs/architecture/PORTS.md`, `docs/decisions/0007-host-agnostic-ports-and-adapters.md` |
 | Understand the layers | `.agents/rules/00-architecture.md` |
 | Touch core-shaped code or the shell | `.agents/rules/05-core-boundary.md` |
 | Add a module, schema, error code or permission | `.agents/workflows/new-module.md`, `.agents/skills/contracts-module/SKILL.md` |
@@ -88,6 +91,7 @@ One GitHub issue per task, assigned to exactly one bot. Check the assignee and t
 ## 8. Specs, plans, tracking
 
 - Spec: `docs/spec/HUB-SPEC.md`. Where this repo deviates from it, the ADR in `docs/decisions/` wins; list of deviations in `docs/decisions/README.md`.
-- Each module gets `docs/modules/<name>/` with `SPEC.md` (short, links the spec section), `IMPLEMENTATION-PLAN.md`, `PROGRESS.md` (resume at "Next action"; tick tasks only with evidence).
+- Owner decisions made after spec v2.0 and the status of its open questions: `docs/spec/DECISIONS-SINCE-V2.0.md`. Read it with the spec.
+- Every planned module already has `docs/modules/<name>/` with `SPEC.md`, `IMPLEMENTATION-PLAN.md`, `PROGRESS.md`, `TEST-PLAN.md` (stubs built from `docs/templates/`). Fill the SPEC from the linked spec section first, then build. Resume at "Next action" in PROGRESS.md; tick tasks only with evidence. Lifecycle and rules: `docs/FEATURE-TRACKING.md`. Status of all modules: `docs/features/REGISTRY.md` (update your row in the same commit). Where module code goes: `docs/templates/MODULE-LAYOUT.md`.
 - P1 build order (issues): #6 data model, then #7 sign-in and #13 web foundation in parallel, #8 authenticate and permissions, then #9 workspaces and projects and #10 roles in parallel, then #11 tokens and #12 invites, web screens #14 and #15 as the server endpoints land. Track server and track web are the two bot lanes.
-- Phases: P1 foundation, roles, tokens, invites; P2 kanban; P3 chat, summaries, MCP; P4 pages. Do not build ahead of the phase on the issue board.
+- Phases: P1 foundation, roles, tokens, invites; P1.5 thin chat slice with summaries; P2 kanban (scrum P2.1); P3 MCP and the rest of chat; P4 pages. Decided 2 Dec, see docs/spec/DECISIONS-SINCE-V2.0.md. Do not build ahead of the phase on the issue board.
