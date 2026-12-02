@@ -8,7 +8,7 @@
 |---|---|
 | Version | 0.1 stub · 2026-12-02 |
 | Status | proposed |
-| Phase | P3 |
+| Phase | P1.5 (thin chat slice, after P1) |
 | Issue | none yet |
 | Hub spec | docs/spec/HUB-SPEC.md sections 3.3, 5.4 |
 | Registry keys | chat (`packages/contracts/src/product.registry.ts`) |

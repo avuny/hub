@@ -19,28 +19,30 @@
 1. `workspaceId` in the spec is `tenant_id` in columns and code; `read:workspace` is `read:tenant`. API paths and UI say workspace (ADR 0004, D5).
 2. Core-shaped tables are `core_*`, Hub tables `hub_*` (core plan §6).
 3. Identity and member are one table row (ADR 0006, to be written by the #6 bot).
-4. Runtime and driver: Node and postgres.js in the scaffold (ADR 0002, proposed). Spec §8.1 and Q9 (hosting) are not decided.
+4. Runtime: Node and Postgres (Q9). Driver postgres.js (ADR 0002).
 
-## C. Spec §15 open questions: status
+## C. Spec section 15 open questions: answers
 
-Khaled has not answered these in the chat history reviewed. The v2.0 assumption stands as the working default and bots do not block on it. Ask through Fleet Sync (#4).
+Khaled answered these on 2 Dec 2026 at 4:41 pm (WhatsApp, relayed). They replace the v2.0 assumptions where different.
 
-| Q | Topic | Status |
+| Q | Topic | Decision |
 |---|---|---|
-| Q1 | Thin chat slice after P1 | open (D1 keeps his order; no slice decided) |
-| Q2 | Chat groups at workspace level | open, assumed both |
-| Q3 | Scrum as P2.1 | open, assumed yes |
-| Q4 | One assignee per card, bots assignable | open, assumed |
-| Q5 | Bot default reads full history | open (Khaled said bots should read all, 2 Dec 9:12; kept as default) |
-| Q6 | Who writes summaries | open, assumed a bot |
-| Q7 | Default limit numbers and scope | open |
-| Q8 | Human sign-in method | open, assumed books email and password plus OTP |
-| Q9 | Hosting | open |
-| Q10 | Copy and adapt vs shared package | effectively answered by D2 and D4: copy and adapt now, extract to core later |
-| Q11 | Repo name; which bot builds P1 | answered by D3 and D7 (bot numbers pending) |
-| Q12 | Usernames global or per workspace | open |
-| Q13 | Card comments vs chat only | open, assumed chat only |
-| Q14 | Template changeable after creation | open, assumed fixed |
+| Q1 | Thin chat slice | Yes: a thin chat slice right after P1, **with summaries** (not without, as v2.0 assumed). Build order is P1, thin chat with summaries, then P2 kanban. Re-order the issue board accordingly. |
+| Q2 | Chat group level | Chat groups exist at workspace level and at project level. |
+| Q3 | Scrum | Kanban first, scrum as P2.1. |
+| Q4 | Card assignee | Anyone whose role includes the assign permission can be assigned, bots included. |
+| Q5 | Bot history reading | The Bot role keeps full-history reading as a permission that can be removed. |
+| Q6 | Who writes summaries | A bot holding a token writes them. The hub calls no LLM. |
+| Q7 | Limits | Workspaces per user: 3. Projects per workspace: 10. Chat groups per project: 10. All configured by env. |
+| Q8 | Human sign-in | Magic link only. GitHub OAuth later. (This replaces the books email and password plus OTP reuse for sign-in; the "copy and adapt auth" scope in issue #7 changes.) |
+| Q9 | Hosting and runtime | Node and Postgres (confirms ADR 0002). |
+| Q10 | Reuse method | Copy and adapt from books now, extract to core later (D2, D4). |
+| Q11 | Repo name and builder | `avuny/hub`; the two new bots build (D3, D7). Bot numbers pending. |
+| Q12 | Usernames | Global across the hub. |
+| Q13 | Card discussion | In the chat group only. No card comments. |
+| Q14 | Template | Fixed after creation. |
+
+Effects: ADR 0002 is accepted. Issue #7 (sign-in) is magic link, not password plus OTP. The chat-groups, chat, decisions, summaries and cursors-digest module docs are now labelled P1.5; mcp stays P3. Spec section numbers still say P3; the stubs and registry are the current phase labels. Scoped tokens still reach chat through the same permission model.
 
 ## D. Other standing decisions
 

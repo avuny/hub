@@ -5,7 +5,7 @@ One short file per decision, numbered. A decision here wins over the spec and th
 | # | Title | Status |
 |---|---|---|
 | 0001 | Monorepo, structure and tooling | accepted |
-| 0002 | Runtime and database driver | proposed (owner to confirm hosting) |
+| 0002 | Runtime and database driver | accepted (owner chose Node and Postgres, 2 Dec) |
 | 0003 | One product registry, core-shaped folders | accepted |
 | 0004 | Tenant naming: tenant in code, workspace in the product | accepted (derived from the owner's decision on the core plan) |
 | 0005 | What was copied from avuny/books, and from which commit | living list |
@@ -14,4 +14,4 @@ One short file per decision, numbered. A decision here wins over the spec and th
 
 1. `read:workspace`, `update:workspace`, `delete:workspace` are `read:tenant`, `update:tenant`, `delete:tenant` in permission keys (0004). API paths and UI keep "workspace".
 2. Data model: the spec's `workspaceId` is `tenant_id` in columns and `tenantId` in code (0004). Identities, roles and the other core-shaped tables are named `core_*` (core plan section 6); Hub tables are `hub_*`.
-3. Hosting (spec Q9) is not decided. The scaffold runs on Node with postgres.js (0002).
+3. Hosting (spec Q9): Node and Postgres, decided 2 Dec (see docs/spec/DECISIONS-SINCE-V2.0.md).

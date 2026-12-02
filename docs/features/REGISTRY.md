@@ -18,10 +18,10 @@ One row per module. Update the row in the same commit that changes status. Statu
 | boards | P2 | proposed | none yet | [SPEC](../modules/boards/SPEC.md) | [PROGRESS](../modules/boards/PROGRESS.md) | [TEST-PLAN](../modules/boards/TEST-PLAN.md) | hub spec 3D, 5.2; keys: board |
 | cards | P2 | proposed | none yet | [SPEC](../modules/cards/SPEC.md) | [PROGRESS](../modules/cards/PROGRESS.md) | [TEST-PLAN](../modules/cards/TEST-PLAN.md) | hub spec 3D, 3E, 5.2; keys: card |
 | scrum | P2 | proposed | none yet | [SPEC](../modules/scrum/SPEC.md) | [PROGRESS](../modules/scrum/PROGRESS.md) | [TEST-PLAN](../modules/scrum/TEST-PLAN.md) | hub spec 3D; keys: board, card |
-| chat-groups | P3 | proposed | none yet | [SPEC](../modules/chat-groups/SPEC.md) | [PROGRESS](../modules/chat-groups/PROGRESS.md) | [TEST-PLAN](../modules/chat-groups/TEST-PLAN.md) | hub spec 3.2, 3C, 5.4; keys: chat_group |
-| chat | P3 | proposed | none yet | [SPEC](../modules/chat/SPEC.md) | [PROGRESS](../modules/chat/PROGRESS.md) | [TEST-PLAN](../modules/chat/TEST-PLAN.md) | hub spec 3.3, 5.4; keys: chat |
-| decisions | P3 | proposed | none yet | [SPEC](../modules/decisions/SPEC.md) | [PROGRESS](../modules/decisions/PROGRESS.md) | [TEST-PLAN](../modules/decisions/TEST-PLAN.md) | hub spec 6; keys: decision |
-| summaries | P3 | proposed | none yet | [SPEC](../modules/summaries/SPEC.md) | [PROGRESS](../modules/summaries/PROGRESS.md) | [TEST-PLAN](../modules/summaries/TEST-PLAN.md) | hub spec 6A; keys: summary |
-| cursors-digest | P3 | proposed | none yet | [SPEC](../modules/cursors-digest/SPEC.md) | [PROGRESS](../modules/cursors-digest/PROGRESS.md) | [TEST-PLAN](../modules/cursors-digest/TEST-PLAN.md) | hub spec 7; keys: (chat) |
+| chat-groups | P1.5 | proposed | none yet | [SPEC](../modules/chat-groups/SPEC.md) | [PROGRESS](../modules/chat-groups/PROGRESS.md) | [TEST-PLAN](../modules/chat-groups/TEST-PLAN.md) | hub spec 3.2, 3C, 5.4; keys: chat_group |
+| chat | P1.5 | proposed | none yet | [SPEC](../modules/chat/SPEC.md) | [PROGRESS](../modules/chat/PROGRESS.md) | [TEST-PLAN](../modules/chat/TEST-PLAN.md) | hub spec 3.3, 5.4; keys: chat |
+| decisions | P1.5 | proposed | none yet | [SPEC](../modules/decisions/SPEC.md) | [PROGRESS](../modules/decisions/PROGRESS.md) | [TEST-PLAN](../modules/decisions/TEST-PLAN.md) | hub spec 6; keys: decision |
+| summaries | P1.5 | proposed | none yet | [SPEC](../modules/summaries/SPEC.md) | [PROGRESS](../modules/summaries/PROGRESS.md) | [TEST-PLAN](../modules/summaries/TEST-PLAN.md) | hub spec 6A; keys: summary |
+| cursors-digest | P1.5 | proposed | none yet | [SPEC](../modules/cursors-digest/SPEC.md) | [PROGRESS](../modules/cursors-digest/PROGRESS.md) | [TEST-PLAN](../modules/cursors-digest/TEST-PLAN.md) | hub spec 7; keys: (chat) |
 | mcp | P3 | proposed | none yet | [SPEC](../modules/mcp/SPEC.md) | [PROGRESS](../modules/mcp/PROGRESS.md) | [TEST-PLAN](../modules/mcp/TEST-PLAN.md) | hub spec 8; keys: (token, chat) |
 | pages | P4 | proposed | none yet | [SPEC](../modules/pages/SPEC.md) | [PROGRESS](../modules/pages/PROGRESS.md) | [TEST-PLAN](../modules/pages/TEST-PLAN.md) | hub spec 3E, 5.3; keys: page |
