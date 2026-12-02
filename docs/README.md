@@ -6,6 +6,7 @@
 | [spec/DECISIONS-SINCE-V2.0.md](spec/DECISIONS-SINCE-V2.0.md) | Always, with the spec. Owner decisions after v2.0 and the status of spec section 15. |
 | [core/CORE-EXTRACTION-PLAN.md](core/CORE-EXTRACTION-PLAN.md) | Touching core-shaped code, the registry, tenancy, auth, RBAC, shell. Sections 5, 6, 12. |
 | [decisions/](decisions/README.md) | Before deciding anything structural. Decisions win over the spec where they differ. |
+| [architecture/PORTS.md](architecture/PORTS.md) | Anything that touches realtime, the database connection, jobs, config or the host entry. |
 | [TESTING.md](TESTING.md) | Writing or running tests. |
 | [GIT.md](GIT.md) | Commits, branches, PRs. |
 | [FRONTEND.md](FRONTEND.md) | Web UI work. |

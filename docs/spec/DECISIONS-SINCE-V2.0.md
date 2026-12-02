@@ -14,14 +14,15 @@
 | D6 | Core plan §12 questions 7 to 9 ("Defaults", 2:13 pm): admin ships as a deployable app; tenant URLs keep each product's word (`/workspace` in Hub); billing UI comes after core plans (phase 5). | 14:13 | New. Shared admin app and UI shell, sidebar and tenant switcher driven by the registry. |
 | D7 | The assistant scaffolds the repo; two other new bots build the P1 lanes (server and web). | 14:14 | Issues #6 to #15, tracks `server` and `web`. Bot numbers not yet given. |
 
-| D8 | **Chat uses WebSockets (hard requirement).** Messages, mentions and room events are pushed to connected clients (web, bots, MCP bridge) over WebSockets, so the hub API stays on a long-lived Node server with Postgres (not Cloudflare Workers). REST stays for history, writes by simple clients and catch-up (cursors, digests). Polling alone is not acceptable for chat. | 16:44 | Replaces v2.0 text that assumed polling bots and SSE "later" (spec sections 5.4, 7, 8, 15 Q6 note). New; see ADR 0002. |
+| D8 | **Chat uses WebSockets (hard requirement).** Messages, mentions and room events are pushed to connected clients (web, bots, MCP bridge) over WebSockets, on whichever host runs Hub (see D9). REST stays for history, writes by simple clients and catch-up (cursors, digests). Polling alone is not acceptable for chat. | 16:44 | Replaces v2.0 text that assumed polling bots and SSE "later" (spec sections 5.4, 7, 8, 15 Q6 note). New; see ADR 0002. |
+| D9 | **Host-agnostic from day one (ports and adapters).** Business logic and the REST API (Hono) only talk to ports (RealtimeHub, Db, Jobs, Config and secrets); only adapters import platform APIs; Postgres is the only source of truth; shared contract tests run against both realtime adapters. Two hosts: Cloudflare Workers plus Durable Objects plus Neon, or Node plus `ws` plus a `pg` pool. **Host choice is open: Workers plus Durable Objects first, Node as fallback**, decided after a Durable Objects spike. WebSockets stay a hard requirement. | 16:55 | Supersedes the Node-only default of ADR 0002 and the "Q9: Node and Postgres" reading below. See `docs/architecture/PORTS.md` and ADR 0007. |
 
 ## B. Where the repo differs from the spec text (consequence of the above)
 
 1. `workspaceId` in the spec is `tenant_id` in columns and code; `read:workspace` is `read:tenant`. API paths and UI say workspace (ADR 0004, D5).
 2. Core-shaped tables are `core_*`, Hub tables `hub_*` (core plan §6).
 3. Identity and member are one table row (ADR 0006, to be written by the #6 bot).
-4. Runtime: Node and Postgres (Q9). Driver postgres.js (ADR 0002).
+4. Runtime: Postgres is fixed. The host (Workers plus Durable Objects, or Node) is open and the code is host-agnostic (D9, ADR 0007). The scaffold currently runs on Node.
 
 ## C. Spec section 15 open questions: answers
 
@@ -37,14 +38,14 @@ Khaled answered these on 2 Dec 2026 at 4:41 pm (WhatsApp, relayed). They replace
 | Q6 | Who writes summaries | A bot holding a token writes them. The hub calls no LLM. |
 | Q7 | Limits | Workspaces per user: 3. Projects per workspace: 10. Chat groups per project: 10. All configured by env. |
 | Q8 | Human sign-in | Magic link only. GitHub OAuth later. (This replaces the books email and password plus OTP reuse for sign-in; the "copy and adapt auth" scope in issue #7 changes.) |
-| Q9 | Hosting and runtime | Node and Postgres (confirms ADR 0002). |
+| Q9 | Hosting and runtime | First answer (4:41 pm): Node and Postgres. Superseded at 4:55 pm by D9: host-agnostic, Workers plus Durable Objects first, Node fallback, open until the spike. Postgres stays. |
 | Q10 | Reuse method | Copy and adapt from books now, extract to core later (D2, D4). |
 | Q11 | Repo name and builder | `avuny/hub`; the two new bots build (D3, D7). Bot numbers pending. |
 | Q12 | Usernames | Global across the hub. |
 | Q13 | Card discussion | In the chat group only. No card comments. |
 | Q14 | Template | Fixed after creation. |
 
-Effects: ADR 0002 is accepted. Issue #7 (sign-in) is magic link, not password plus OTP. The chat-groups, chat, decisions, summaries and cursors-digest module docs are now labelled P1.5; mcp stays P3. Spec section numbers still say P3; the stubs and registry are the current phase labels. Scoped tokens still reach chat through the same permission model.
+Effects: ADR 0002 is accepted as the scaffold runtime (default host superseded by ADR 0007). Issue #7 (sign-in) is magic link, not password plus OTP. The chat-groups, chat, decisions, summaries and cursors-digest module docs are now labelled P1.5; mcp stays P3. Spec section numbers still say P3; the stubs and registry are the current phase labels. Scoped tokens still reach chat through the same permission model.
 
 ## D. Other standing decisions
 

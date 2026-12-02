@@ -9,4 +9,4 @@ Consequences: the server entry (`src/index.ts`) uses `@hono/node-server`. If the
 
 ## Update 2 Dec 2026
 
-Status: accepted. Khaled chose Node and Postgres, and confirmed chat must use WebSockets. That needs a long-lived server process, so the API runs on Node, not on Cloudflare Workers. See `docs/spec/DECISIONS-SINCE-V2.0.md` D8.
+Status: accepted as the current scaffold runtime (Node, Postgres). Khaled confirmed chat must use WebSockets (D8). Later the same day he asked for a host-agnostic design: see ADR 0007. Node is now the fallback host, Cloudflare Workers plus Durable Objects is tried first, and the final choice waits for the spike. Nothing in 0002 may be used to justify importing Node APIs outside adapters.
