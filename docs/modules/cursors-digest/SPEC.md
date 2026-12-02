@@ -9,7 +9,7 @@
 | Version | 0.1 stub · 2026-12-02 |
 | Status | proposed |
 | Phase | P1.5 (thin chat slice, after P1) |
-| Issue | none yet |
+| Issue | #24 |
 | Hub spec | docs/spec/HUB-SPEC.md sections 7 |
 | Registry keys | (chat) (`packages/contracts/src/product.registry.ts`) |
 | Core-shaped | no (tables `hub_*`, server code in `apps/server/src/modules/cursors-digest/`) |

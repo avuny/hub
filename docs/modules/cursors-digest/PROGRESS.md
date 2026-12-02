@@ -5,7 +5,7 @@
 | Spec | [SPEC.md](./SPEC.md) vX.Y |
 | Last updated | 2026-12-02 |
 | Owner | unassigned |
-| Issue | none yet |
+| Issue | #24 |
 | Current phase | Phase N |
 | Tasks done | 0 / N |
 | Gates passed | 0 / N |
