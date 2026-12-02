@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "stream",
+  "globalPassThroughEnv": [
+    "NODE_ENV", "UPDATE_EVENTS_LOCK", "DATABASE_URL", "TEST_DATABASE_URL", "LOG_LEVEL", "SERVICE_NAME", "PORT",
+    "VITE_API_URL", "CORS_ORIGINS",
+    "ACCESS_TOKEN_SECRET", "ACCESS_TOKEN_TTL", "REFRESH_TOKEN_TTL", "SESSION_ABSOLUTE_TTL",
+    "EMAIL_HOST", "EMAIL_PORT", "EMAIL_USER", "EMAIL_PASS", "EMAIL_FROM", "WEB_APP_URL",
+    "HUB_MAX_WORKSPACES_PER_USER", "HUB_MAX_PROJECTS_PER_WORKSPACE", "HUB_MAX_CHAT_GROUPS_PER_PROJECT",
+    "HUB_MAX_WORKSPACE_CHAT_GROUPS", "HUB_MAX_MEMBERS_PER_WORKSPACE", "HUB_MAX_TOKENS_PER_IDENTITY",
+    "HUB_MAX_CARDS_PER_PROJECT", "HUB_MAX_PAGES_PER_PROJECT", "HUB_MAX_MESSAGE_CHARS", "HUB_DIGEST_PREVIEW_CHARS"
+  ],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "inputs": ["$TURBO_DEFAULT$", ".env*"], "outputs": ["dist/**"] },
+    "typecheck": {},
+    "lint": {},
+    "test": {},
+    "dev": { "cache": false, "persistent": true },
+    "codegen": { "cache": false }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "avuny-hub",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev --concurrency=20",
+    "lint": "turbo lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "check:core": "node scripts/check-core-purity.mjs",
+    "test:db:up": "docker compose -f apps/server/docker-compose.test.yml up -d --wait",
+    "test:db:down": "docker compose -f apps/server/docker-compose.test.yml down",
+    "test:int": "pnpm test:db:up && pnpm --filter @avuny/hub-server test:int",
+    "db:generate": "pnpm --filter @avuny/hub-db generate",
+    "codegen": "turbo codegen"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.8",
+    "typescript": "~5.9.3"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=20.19.0" }
+}
