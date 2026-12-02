@@ -1,0 +1,26 @@
+{
+  "name": "@avuny/hub-db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx src/migrate-cli.ts"
+  },
+  "dependencies": { "drizzle-orm": "^0.44.5", "postgres": "^3.4.7" },
+  "devDependencies": {
+    "@avuny/hub-eslint-config": "workspace:*",
+    "@avuny/hub-typescript-config": "workspace:*",
+    "@types/node": "^22",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^9.39.2",
+    "tsx": "^4.20.5",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

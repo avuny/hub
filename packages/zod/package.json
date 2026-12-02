@@ -1,0 +1,17 @@
+{
+  "name": "@avuny/hub-zod",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "build": "tsc --noEmit", "typecheck": "tsc --noEmit", "lint": "eslint .", "test": "vitest run --passWithNoTests" },
+  "dependencies": { "@hono/zod-openapi": "^1.1.5" },
+  "devDependencies": {
+    "@avuny/hub-eslint-config": "workspace:*",
+    "@avuny/hub-typescript-config": "workspace:*",
+    "@types/node": "^22",
+    "eslint": "^9.39.2",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

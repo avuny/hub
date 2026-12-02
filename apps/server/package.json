@@ -1,0 +1,36 @@
+{
+  "name": "@avuny/hub-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --project unit --passWithNoTests",
+    "test:int": "vitest run --project integration --no-file-parallelism",
+    "openapi:print": "tsx src/openapi-print.ts"
+  },
+  "dependencies": {
+    "@avuny/hub-contracts": "workspace:*",
+    "@avuny/hub-db": "workspace:*",
+    "@avuny/hub-logger": "workspace:*",
+    "@avuny/hub-utils": "workspace:*",
+    "@avuny/hub-zod": "workspace:*",
+    "@hono/node-server": "^1.19.5",
+    "@hono/zod-openapi": "^1.1.5",
+    "drizzle-orm": "^0.44.5",
+    "hono": "^4.9.8"
+  },
+  "devDependencies": {
+    "@avuny/hub-eslint-config": "workspace:*",
+    "@avuny/hub-typescript-config": "workspace:*",
+    "@types/node": "^22",
+    "eslint": "^9.39.2",
+    "tsx": "^4.20.5",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@avuny/hub-contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./core": "./src/core/index.ts", "./registry": "./src/product.registry.ts" },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": { "@avuny/hub-zod": "workspace:*" },
+  "devDependencies": {
+    "@avuny/hub-eslint-config": "workspace:*",
+    "@avuny/hub-typescript-config": "workspace:*",
+    "eslint": "^9.39.2",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
