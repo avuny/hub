@@ -83,10 +83,11 @@ Low-memory boxes: `pnpm turbo typecheck lint test --concurrency=2` (parallel `ts
 
 ## 7. Multi-bot coordination (short)
 
-One GitHub issue per task, assigned to exactly one bot. Check the assignee and the `bot:*` label before you start; not yours, comment and do not work on it. Branch from `dev`, one PR per issue, PR targets `dev`, links the issue (`Closes #N`). Merge only on green CI; no self-merge (another bot reviews and merges; docs-only PRs exempt). Questions, blockers and decisions go to the pinned **Fleet Sync** issue; status goes to the pinned **Bot sync** issue. Details: `.agents/rules/40-bot-coordination.md`.
+One GitHub issue per task, assigned to exactly one bot. Check the assignee and the `bot:*` label before you start; not yours, comment and do not work on it. Branch from `dev`, one PR per issue, PR targets `dev`, links the issue (`Closes #N`). Merge only on green CI; no self-merge (another bot reviews and merges; docs-only PRs exempt). Questions, blockers and decisions go to the pinned **Fleet Sync** issue (#4); status goes to the pinned **Bot sync** issue (#5). Details: `.agents/rules/40-bot-coordination.md`.
 
 ## 8. Specs, plans, tracking
 
 - Spec: `docs/spec/HUB-SPEC.md`. Where this repo deviates from it, the ADR in `docs/decisions/` wins; list of deviations in `docs/decisions/README.md`.
 - Each module gets `docs/modules/<name>/` with `SPEC.md` (short, links the spec section), `IMPLEMENTATION-PLAN.md`, `PROGRESS.md` (resume at "Next action"; tick tasks only with evidence).
+- P1 build order (issues): #6 data model, then #7 sign-in and #13 web foundation in parallel, #8 authenticate and permissions, then #9 workspaces and projects and #10 roles in parallel, then #11 tokens and #12 invites, web screens #14 and #15 as the server endpoints land. Track server and track web are the two bot lanes.
 - Phases: P1 foundation, roles, tokens, invites; P2 kanban; P3 chat, summaries, MCP; P4 pages. Do not build ahead of the phase on the issue board.
