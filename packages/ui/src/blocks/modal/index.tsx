@@ -1,4 +1,4 @@
-// copied from avuny/books packages/ui/src/blocks/modal/index.tsx @ 686e379
+// adapted from avuny/books packages/ui/src/blocks/modal/index.tsx @ 686e379: required closeLabel prop for the localized close control (owner review on hub #34)
 "use client"
 
 import {
@@ -14,6 +14,8 @@ interface ModalProps {
   onOpenChange: (open: boolean) => void
   trigger: ReactElement
   children: ReactNode
+  /** Localized accessible name for the close control. */
+  closeLabel: string
   contentClassName?: string
 }
 
@@ -22,12 +24,15 @@ export function Modal({
   onOpenChange,
   trigger,
   children,
+  closeLabel,
   contentClassName,
 }: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger render={trigger} />
-      <DialogContent className={cn(contentClassName)}>{children}</DialogContent>
+      <DialogContent closeLabel={closeLabel} className={cn(contentClassName)}>
+        {children}
+      </DialogContent>
     </Dialog>
   )
 }
