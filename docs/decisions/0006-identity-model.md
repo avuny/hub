@@ -26,7 +26,10 @@ at tenant or lower scopes, and hub-only access tokens and projects.
    `tenant_id` are the system roles from `productRegistry.systemRoles`; their grants in
    `core_role_permissions` are produced by `expandSystemRole`. `pnpm seed` is
    idempotent, prints removals in dry-run, and only deletes stale grants with `--apply`.
-   Custom roles are the same rows with a tenant set.
+   Custom roles are the same rows with a tenant set. `core_role_permissions` carries no
+   `tenant_id`: a grant scopes through its role, and system roles have a NULL tenant.
+   The tenant_id coverage test exempts exactly these four tables (users, sessions,
+   tenants, role_permissions).
 5. **`core_role_assignments.token_id` has no database foreign key.** Tokens live in
    `hub_tokens` (hub-only, per the spec), and core tables never depend on product
    tables, so the reference is by value. The `member_id xor token_id` check constraint
