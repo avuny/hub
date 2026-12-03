@@ -18,3 +18,10 @@ Default host: Workers plus Durable Objects plus Neon is tried first, Node is the
 
 ## Open
 Which Db adapter on Workers (Neon driver or Hyperdrive with a Postgres driver). The spike answers it and this ADR records it.
+
+## Recorded by the ports PR (#17)
+- Exact port signatures are fixed in `apps/server/src/core/ports/` and written back into `docs/architecture/PORTS.md`, as the issue asked.
+- Node Db adapter uses the repo's postgres.js client (ADR 0002), not the `pg` package from the issue sketch: same pool, real transactions, one driver in the repo.
+- The Workers RealtimeHub runs the shared contract suite today through `WorkersRoomHub` (reference hub plus attachment persistence) in plain vitest; the wrangler-pool run against a real Durable Object is part of the spike (#18).
+- `scripts/check-core-purity.mjs` now also enforces the host boundary: `apps/server` code in `core/` and `modules/` never imports `adapters/`, `cloudflare:*`, `ws`, `pg`, `@neondatabase/*` or `node:*`, and never reads raw env. Fixture-backed test in `apps/server/src/core/purity-check.test.ts`.
+- The old `src/env.ts` and `src/index.ts` became `adapters/node/config.ts` and `entry.node.ts`; no behaviour change on Node.

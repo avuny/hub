@@ -43,10 +43,13 @@ importers:
         version: 1.6.3(hono@4.13.23)(zod@4.6.7)
       drizzle-orm:
         specifier: ^0.44.5
-        version: 0.44.7(postgres@3.4.10)
+        version: 0.44.7(@cloudflare/workers-types@4.20260702.1)(postgres@3.4.10)
       hono:
         specifier: ^4.9.8
         version: 4.13.23
+      ws:
+        specifier: ^8.18.0
+        version: 8.23.1
     devDependencies:
       '@avuny/hub-eslint-config':
         specifier: workspace:*
@@ -54,9 +57,15 @@ importers:
       '@avuny/hub-typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
+      '@cloudflare/workers-types':
+        specifier: ^4.20250617.0
+        version: 4.20260702.1
       '@types/node':
         specifier: ^22
         version: 22.20.7
+      '@types/ws':
+        specifier: ^8.5.10
+        version: 8.18.2
       eslint:
         specifier: ^9.39.2
         version: 9.39.5(supports-color@7.2.0)
@@ -145,7 +154,7 @@ importers:
     dependencies:
       drizzle-orm:
         specifier: ^0.44.5
-        version: 0.44.7(postgres@3.4.10)
+        version: 0.44.7(@cloudflare/workers-types@4.20260702.1)(postgres@3.4.10)
       postgres:
         specifier: ^3.4.7
         version: 3.4.10
@@ -361,6 +370,9 @@ packages:
   '@babel/types@7.29.15':
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
+
+  '@cloudflare/workers-types@4.20260702.1':
+    resolution: {integrity: sha512-mOhf5TUEB1m2vPrxtqoIGfz0fUC9xyxRDx5gWHy5s+OCo6dcV+g7wI1R7gYCMFohhqF/2y2xeKVwMwCJjfn/WA==}
 
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
@@ -1166,6 +1178,9 @@ packages:
 
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+
+  '@types/ws@8.18.2':
+    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
   '@typescript-eslint/eslint-plugin@8.74.0':
     resolution: {integrity: sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==}
@@ -2137,6 +2152,18 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
 
@@ -2270,6 +2297,8 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
+
+  '@cloudflare/workers-types@4.20260702.1': {}
 
   '@drizzle-team/brocli@0.10.2': {}
 
@@ -2789,6 +2818,10 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
+  '@types/ws@8.18.2':
+    dependencies:
+      '@types/node': 22.20.7
+
   '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
@@ -3050,8 +3083,9 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.15
 
-  drizzle-orm@0.44.7(postgres@3.4.10):
+  drizzle-orm@0.44.7(@cloudflare/workers-types@4.20260702.1)(postgres@3.4.10):
     optionalDependencies:
+      '@cloudflare/workers-types': 4.20260702.1
       postgres: 3.4.10
 
   electron-to-chromium@1.5.496: {}
@@ -3739,6 +3773,8 @@ snapshots:
   word-wrap@1.2.5: {}
 
   wrappy@1.0.2: {}
+
+  ws@8.23.1: {}
 
   yallist@3.1.1: {}
 
