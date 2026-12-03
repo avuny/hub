@@ -57,7 +57,7 @@ describe("identity data model (issue #6)", () => {
       expect(withTenant.has(name), `${name} is missing tenant_id`).toBe(true)
     }
     // Guard against an empty pass: the new tables must actually be present.
-    for (const name of ["core_tenants", "core_tenant_members", "core_roles", "core_role_assignments", "hub_tokens", "hub_projects"])
+    for (const name of ["core_tenant_members", "core_roles", "core_role_assignments", "core_invitations", "core_activity_log", "hub_tokens", "hub_projects"])
       expect(seen).toContain(name)
   })
 
