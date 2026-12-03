@@ -47,5 +47,20 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/components/table.tsx` | `packages/ui/src/components/table.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/dialog.tsx` | `packages/ui/src/components/dialog.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/modal/index.tsx` | `packages/ui/src/blocks/modal/index.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/multi-step/lib/steps.ts` | `packages/ui/src/blocks/multi-step/lib/steps.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/lib/steps.test.ts` | `packages/ui/src/blocks/multi-step/lib/steps.test.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/hooks/use-multi-step.ts` | `packages/ui/src/blocks/multi-step/hooks/use-multi-step.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/hooks/use-multi-step.test.ts` | `packages/ui/src/blocks/multi-step/hooks/use-multi-step.test.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/ui/step-progress.tsx` | `packages/ui/src/blocks/multi-step/ui/step-progress.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/multi-step/ui/step-progress.test.tsx` | `packages/ui/src/blocks/multi-step/ui/step-progress.test.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/ui/step-switch.tsx` | `packages/ui/src/blocks/multi-step/ui/step-switch.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/ui/step-switch.test.tsx` | `packages/ui/src/blocks/multi-step/ui/step-switch.test.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/ui/step-alert.tsx` | `packages/ui/src/blocks/multi-step/ui/step-alert.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/multi-step/ui/step-alert.test.tsx` | `packages/ui/src/blocks/multi-step/ui/step-alert.test.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/ui/multi-step-flow.tsx` | `packages/ui/src/blocks/multi-step/ui/multi-step-flow.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/multi-step/ui/multi-step-flow.test.tsx` | `packages/ui/src/blocks/multi-step/ui/multi-step-flow.test.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/index.ts` | `packages/ui/src/blocks/multi-step/index.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/test-setup.ts` | `packages/ui/src/test-setup.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/multi-step/AGENTS.md` | `packages/ui/src/blocks/multi-step/AGENTS.md` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 
 Not copied yet (P1 copies them, one module per PR, and adds rows here): auth (sessions, JWT, refresh), invitations, activity log, role module and permission checker, i18n helpers and shell components.

@@ -29,6 +29,7 @@
     "@avuny/hub-eslint-config": "workspace:*",
     "@avuny/hub-typescript-config": "workspace:*",
     "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22",
     "@types/react": "^19.1.13",
