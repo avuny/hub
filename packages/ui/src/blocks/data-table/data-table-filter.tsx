@@ -42,6 +42,8 @@ export interface DataTableFilterCopy {
   description?: string
   applyLabel: string
   resetLabel: string
+  /** Localized accessible name for the mobile sheet's close control. */
+  closeLabel: string
 }
 
 export interface DataTableFilterProps {
@@ -111,7 +113,11 @@ export function DataTableFilter({
 
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetTrigger render={renderTrigger("md:hidden")} />
-        <SheetContent side="bottom" className="gap-0 rounded-t-xl p-0">
+        <SheetContent
+          side="bottom"
+          closeLabel={copy.closeLabel}
+          className="gap-0 rounded-t-xl p-0"
+        >
           <SheetHeader className="border-b border-border">
             <SheetTitle>{copy.title}</SheetTitle>
             {copy.description ? (
