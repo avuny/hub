@@ -22,7 +22,7 @@ Difference classes (input to extraction phase 0): `registry field` (data that mo
 Deliberate deviations from books that apply to all copies, so they are not repeated per row:
 
 - Magic link only. No passwords, OTP, forgot or reset password, or mobile platform (owner choice Q8). Magic link is new code in the same shape as books' auth.
-- No plan, subscription or billing code. Books has none yet. Hub keeps the `Limits` port with an env backend (class: hook or port).
+- No plan, subscription or billing code. Books has none yet. Hub keeps the `Limits` port with an env backend (class: hook or port). The port and its types belong to `@avuny/core-plans` (core plan section 4, owner decision 3 Dec 2026); the env backend that reads Config is a Hub adapter and stays out of core.
 - No sidebar database table in P1. Books stores sidebar items in a table and the core plan lists `core_sidebar`; Hub reads them from `product.registry.ts` in code (class: registry field). Deviation recorded in `docs/decisions/README.md`.
 - No platform admin in Hub (spec 3F). Names starting `core_platform_` stay reserved.
 - One table for identity and member (ADR 0006).
