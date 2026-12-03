@@ -1,9 +1,10 @@
-// adapted from avuny/books packages/ui/src/blocks/settings/langauge-switcher.tsx @ 686e379: locale list and labels come in as props (registry data), not from books' @avuny/i18n package
+// adapted from avuny/books packages/ui/src/blocks/settings/langauge-switcher.tsx @ 686e379: locale list and labels come in as props (registry data), not from books' @avuny/i18n package; the label prop is the trigger's accessible name and the menu uses radio items (owner review on hub #36)
 import { buttonVariants } from "@avuny/hub-ui/components/button"
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@avuny/hub-ui/components/dropdown-menu"
 
@@ -13,8 +14,8 @@ export type LanguageSwitcherProps<TLocale extends string = string> = {
   /** Registry data: the product's supported locales and their display labels. */
   locales: readonly TLocale[]
   localeLabels: Record<TLocale, string>
-  /** Translated text for screen readers. */
-  label?: string | null
+  /** Translated accessible name for the icon-only trigger (screen readers). */
+  label: string
 }
 
 export default function LanguageSwitcher<TLocale extends string = string>({
@@ -22,31 +23,30 @@ export default function LanguageSwitcher<TLocale extends string = string>({
   updateLocale,
   locales,
   localeLabels,
+  label,
 }: LanguageSwitcherProps<TLocale>) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         className={buttonVariants({ size: "icon", variant: "outline" })}
+        aria-label={label}
       >
-        <div className="h-[1.2rem] w-[1.2rem]" lang={locale}>
+        <div className="h-[1.2rem] w-[1.2rem]" lang={locale} aria-hidden="true">
           {localeLabels[locale] ?? locale}
         </div>
-        <span className="sr-only">
-          {localeLabels[locale] ?? locale}
-        </span>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end">
-        {locales.map((loc) => (
-          <DropdownMenuCheckboxItem
-            key={loc}
-            lang={loc}
-            checked={locale === loc}
-            onCheckedChange={() => updateLocale(loc)}
-          >
-            {localeLabels[loc]}
-          </DropdownMenuCheckboxItem>
-        ))}
+        <DropdownMenuRadioGroup
+          value={locale}
+          onValueChange={(value) => updateLocale(value as TLocale)}
+        >
+          {locales.map((loc) => (
+            <DropdownMenuRadioItem key={loc} lang={loc} value={loc}>
+              {localeLabels[loc]}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )
