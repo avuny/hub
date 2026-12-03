@@ -52,11 +52,45 @@ function walk(root, dir, out) {
   }
 }
 
-// Remove comments, keeping line structure. Good enough for the word and platform checks.
+// Remove comments, keeping line structure. A small state machine, not a regex: a
+// regex cannot tell a real comment from "//" inside a string or template literal,
+// which let forbidden code after such a string evade the checks (review on #30).
+// Strings and templates are kept verbatim; line comments drop to the newline;
+// block comments keep newlines. Unterminated strings/templates keep the rest as
+// code, which can over-report but never hides code from the checks.
 export function stripComments(src) {
-  return src
-    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
-    .replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1")
+  let out = ""
+  let state = "code" // code | line | block | single | double | template
+  let i = 0
+  while (i < src.length) {
+    const c = src[i]
+    const next = src[i + 1]
+    if (state === "code") {
+      if (c === "/" && next === "/") { state = "line"; i += 2; continue }
+      if (c === "/" && next === "*") { state = "block"; i += 2; continue }
+      if (c === "'") { state = "single" }
+      else if (c === '"') { state = "double" }
+      else if (c === "`") { state = "template" }
+      out += c; i += 1; continue
+    }
+    if (state === "line") {
+      if (c === "\n") { state = "code"; out += c }
+      i += 1; continue
+    }
+    if (state === "block") {
+      if (c === "*" && next === "/") { state = "code"; i += 2; continue }
+      if (c === "\n") out += c
+      i += 1; continue
+    }
+    // Inside a string or template literal: escapes keep both characters.
+    if (c === "\\") { out += c + (next ?? ""); i += 2; continue }
+    if ((state === "single" && c === "'") || (state === "double" && c === '"') || (state === "template" && c === "`")) {
+      state = "code"; out += c; i += 1; continue
+    }
+    if (c === "\n" && state !== "template") { state = "code"; out += c; i += 1; continue }
+    out += c; i += 1
+  }
+  return out
 }
 
 function ledgerPaths(root) {

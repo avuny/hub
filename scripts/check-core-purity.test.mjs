@@ -75,3 +75,20 @@ test("rule 4: test files are exempt", () => {
 test("stripComments keeps line count", () => {
   assert.equal(stripComments("a\n/* x\ny */\nb // c\n").split("\n").length, 5)
 })
+
+test("rule 2 regression: forbidden API after a string containing // is still detected", () => {
+  for (const src of [
+    'const url = "https://example.test"; process.env.SECRET',
+    'const u = "a//b"; process.env.SECRET',
+    "const t = `a//b`; process.env.SECRET",
+    "const u = 'a//b'; process.env.SECRET",
+  ]) {
+    assert.ok(run({ [FILE]: src + "\n" }).some((b) => b.includes("rule 2, platform API")), src)
+  }
+})
+
+test("stripComments keeps ordinary comment removal and line count with strings present", () => {
+  assert.equal(stripComments('const u = "https://example.test" // real comment\n'), 'const u = "https://example.test" \n')
+  assert.equal(stripComments('const t = `a\n//b\nc`; const x = 1 // gone\n'), 'const t = `a\n//b\nc`; const x = 1 \n')
+  assert.equal(stripComments("a\n/* x\ny */\nb // c\n").split("\n").length, 5)
+})
