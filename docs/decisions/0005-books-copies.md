@@ -45,5 +45,7 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/components/sheet.tsx` | `packages/ui/src/components/sheet.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/components/skeleton.tsx` | `packages/ui/src/components/skeleton.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/table.tsx` | `packages/ui/src/components/table.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/dialog.tsx` | `packages/ui/src/components/dialog.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/modal/index.tsx` | `packages/ui/src/blocks/modal/index.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 
 Not copied yet (P1 copies them, one module per PR, and adds rows here): auth (sessions, JWT, refresh), invitations, activity log, role module and permission checker, i18n helpers and shell components.
