@@ -46,11 +46,15 @@ function DialogContent({
   showCloseButton = true,
   closeLabel,
   ...props
-}: DialogPrimitive.Popup.Props & {
-  showCloseButton?: boolean
-  /** Accessible name of the icon-only close control. Required while the close button shows; pass a localized string. */
-  closeLabel?: string
-}) {
+}: DialogPrimitive.Popup.Props &
+  (
+    | { showCloseButton: false; closeLabel?: string }
+    | {
+        showCloseButton?: true
+        /** Accessible name of the icon-only close control. Pass a localized string. */
+        closeLabel: string
+      }
+  )) {
   if (showCloseButton && !closeLabel) {
     throw new Error("DialogContent: closeLabel is required when showCloseButton is true")
   }
@@ -102,11 +106,15 @@ function DialogFooter({
   closeLabel,
   children,
   ...props
-}: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean
-  /** Text of the footer close button. Required when showCloseButton is true; pass a localized string. */
-  closeLabel?: string
-}) {
+}: React.ComponentProps<"div"> &
+  (
+    | { showCloseButton?: false; closeLabel?: string }
+    | {
+        showCloseButton: true
+        /** Text of the footer close button. Pass a localized string. */
+        closeLabel: string
+      }
+  )) {
   if (showCloseButton && !closeLabel) {
     throw new Error("DialogFooter: closeLabel is required when showCloseButton is true")
   }

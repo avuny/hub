@@ -1,4 +1,4 @@
-// copied from avuny/books packages/ui/src/components/sheet.tsx @ 686e379
+// adapted from avuny/books packages/ui/src/components/sheet.tsx @ 686e379: closeLabel injected, required by type while the close button shows, no hard-coded English (owner review on hub #33)
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
@@ -40,11 +40,18 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  closeLabel,
   ...props
 }: SheetPrimitive.Popup.Props & {
   side?: "top" | "right" | "bottom" | "left"
-  showCloseButton?: boolean
-}) {
+} & (
+    | { showCloseButton: false; closeLabel?: string }
+    | {
+        showCloseButton?: true
+        /** Accessible name of the icon-only close control. Pass a localized string. */
+        closeLabel: string
+      }
+  )) {
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -70,7 +77,7 @@ function SheetContent({
             }
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{closeLabel}</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>
