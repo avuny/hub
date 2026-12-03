@@ -62,5 +62,6 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/blocks/multi-step/index.ts` | `packages/ui/src/blocks/multi-step/index.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/test-setup.ts` | `packages/ui/src/test-setup.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/multi-step/AGENTS.md` | `packages/ui/src/blocks/multi-step/AGENTS.md` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/settings/langauge-switcher.tsx` | `packages/ui/src/blocks/settings/langauge-switcher.tsx` | adapted at books dev `686e379`: locale list and labels are props (registry data) instead of books' `@avuny/i18n` import; import scope to `@avuny/hub-ui`; file name typo (`langauge`) kept to match books |
 
 Not copied yet (P1 copies them, one module per PR, and adds rows here): auth (sessions, JWT, refresh), invitations, activity log, role module and permission checker, i18n helpers and shell components.
