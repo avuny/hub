@@ -11,3 +11,7 @@ Work in this order. Finish one module completely (code, tests, typecheck, docs) 
 7. OpenAPI and web client regenerate. Web feature with en and ar copy; check 360 px and 1280 px, English and Arabic. Attach screenshots to the PR.
 8. `pnpm typecheck && pnpm lint && pnpm test && pnpm check:core`; start the test DB and run `pnpm test:int`.
 9. Walk the checklist in `TEST-PLAN.md`. Update `PROGRESS.md`, the REGISTRY row, add an ADR if you decided something, open the PR to `dev` linking the issue.
+
+## Copying from avuny/books
+
+If the module copies code from books, also follow the copy rules in `.agents/rules/05-core-boundary.md`: check the books path on `dev` first, add the header to each file, add rows to `docs/decisions/0005-books-copies.md`, add the folder to `core.manifest.json`, and run `pnpm check:core`.

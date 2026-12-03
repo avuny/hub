@@ -1,3 +1,4 @@
+// copied from avuny/books packages/utils/src/result.ts @ c402544
 export type ResultMeta = Record<string, unknown>
 
 export type Ok<T> = {

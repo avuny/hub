@@ -1,3 +1,4 @@
+// adapted from avuny/books packages/contracts/src/role/rbac.ts @ c402544: plain string tokens, tenant naming, candidate resource ids
 /**
  * Pure RBAC rules (no I/O). Shared by server and web. Copied from avuny/books
  * `packages/contracts/src/role/rbac.ts` (dev, 2 Dec 2026) and adapted:

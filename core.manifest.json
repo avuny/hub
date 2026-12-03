@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "note": "Maps every core-shaped path to the avuny/core package it will move to. Longest matching path wins. See docs/decisions/0005-books-copies.md and issue #29.",
+  "entries": [
+    { "path": "apps/server/src/core/http", "package": "@avuny/core-server-kit", "issues": [6] },
+    { "path": "apps/server/src/core/limits", "package": "@avuny/core-plans", "issues": [9], "note": "Limits port and types go to core-plans (core plan section 4; phase 5 makes Hub env limits the first plan-less provider). The env backend that reads Config is a Hub adapter and stays out of core. Nothing else is copied into core-plans now; the entry only documents where the port goes." },
+    { "path": "apps/server/src/core/db.int.test.ts", "package": "@avuny/core-server-kit", "issues": [6] },
+    { "path": "apps/web/src/shell", "package": "@avuny/core-ui", "issues": [13, 14, 15] },
+    { "path": "packages/contracts/src/core/index.ts", "package": "@avuny/core-registry", "issues": [6] },
+    { "path": "packages/contracts/src/core/registry", "package": "@avuny/core-registry", "issues": [6] },
+    { "path": "packages/contracts/src/core/rbac", "package": "@avuny/core-rbac", "issues": [8, 10] },
+    { "path": "packages/contracts/src/core/limits", "package": "@avuny/core-plans", "issues": [9] },
+    { "path": "packages/db/src/schema/core.ts", "package": "@avuny/core-tenancy", "issues": [6, 9], "note": "Holds tables for several future packages; split by package at extraction phase 0" }
+  ]
+}

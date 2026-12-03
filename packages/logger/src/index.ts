@@ -1,3 +1,4 @@
+// adapted from avuny/books packages/logger/src/index.ts @ c402544: service name
 import pino, { type Logger, type LoggerOptions } from "pino"
 
 const env = process.env.NODE_ENV ?? "development"
