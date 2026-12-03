@@ -75,6 +75,16 @@ export class InMemoryRealtimeHub implements RealtimeHub {
     return Promise.resolve()
   }
 
+  /**
+   * Rebuilds one connection from its serialized state after the heap was lost (a Durable Object
+   * woke from hibernation). Not part of the port: only host adapters call it.
+   */
+  restoreConnection(state: RealtimeConnectionState, socket: RealtimeSocket): void {
+    this.connections.set(state.connectionId, { state, socket })
+    const n = Number(/^conn_(\d+)$/.exec(state.connectionId)?.[1])
+    if (Number.isFinite(n) && n > this.counter) this.counter = n
+  }
+
   /** Serializes every connection state: exactly what a WebSocket attachment can hold. */
   serializeStates(): string {
     return JSON.stringify([...this.connections.values()].map((c) => c.state))
