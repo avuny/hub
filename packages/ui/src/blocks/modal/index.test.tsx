@@ -86,7 +86,18 @@ describe("localized close labels (review on #34)", () => {
     fireEvent.click(screen.getByRole("button", { name: "إغلاق" }))
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything())
     const spy = vi.spyOn(console, "error").mockImplementation(() => {})
+    // @ts-expect-error runtime guard backs up the type for untyped callers
     expect(() => render(<Dialog open><DialogContent /></Dialog>)).toThrow(/closeLabel/)
     spy.mockRestore()
+  })
+})
+
+describe("closeLabel is required by type while the close button shows (review on #34)", () => {
+  it("rejects a missing closeLabel at compile time", () => {
+    // @ts-expect-error closeLabel is required unless showCloseButton is false
+    const content = <DialogContent>x</DialogContent>
+    // @ts-expect-error footer close button needs a label
+    const footer = <DialogFooter showCloseButton />
+    expect([content, footer]).toHaveLength(2)
   })
 })
