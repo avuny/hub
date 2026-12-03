@@ -4,7 +4,7 @@ One row per module. Update the row in the same commit that changes status. Statu
 
 | Module | Phase | Status | Issue | Spec | Progress | Tests | Notes |
 |---|---|---|---|---|---|---|---|
-| host-ports | P1 | proposed | #17, spike #18 | [SPEC](../modules/host-ports/SPEC.md) | [PROGRESS](../modules/host-ports/PROGRESS.md) | [TEST-PLAN](../modules/host-ports/TEST-PLAN.md) | owner decision D9; ports and Workers and Node adapters |
+| host-ports | P1 | built (PR open) | #17, spike #18 | [SPEC](../modules/host-ports/SPEC.md) | [PROGRESS](../modules/host-ports/PROGRESS.md) | [TEST-PLAN](../modules/host-ports/TEST-PLAN.md) | owner decision D9; ports and Workers and Node adapters |
 | workspaces | P1 | proposed | #9 | [SPEC](../modules/workspaces/SPEC.md) | [PROGRESS](../modules/workspaces/PROGRESS.md) | [TEST-PLAN](../modules/workspaces/TEST-PLAN.md) | hub spec 3B, 3C, 5.1; keys: tenant |
 | projects | P1 | proposed | #9 | [SPEC](../modules/projects/SPEC.md) | [PROGRESS](../modules/projects/PROGRESS.md) | [TEST-PLAN](../modules/projects/TEST-PLAN.md) | hub spec 3C, 5.1; keys: project |
 | members-identities | P1 | proposed | #6, #10 | [SPEC](../modules/members-identities/SPEC.md) | [PROGRESS](../modules/members-identities/PROGRESS.md) | [TEST-PLAN](../modules/members-identities/TEST-PLAN.md) | hub spec 3.1, 4.1; keys: member |

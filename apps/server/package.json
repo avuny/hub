@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/entry.node.ts",
+    "start": "tsx src/entry.node.ts",
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -22,7 +22,8 @@
     "@hono/node-server": "^1.19.5",
     "@hono/zod-openapi": "^1.1.5",
     "drizzle-orm": "^0.44.5",
-    "hono": "^4.9.8"
+    "hono": "^4.9.8",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "@avuny/hub-eslint-config": "workspace:*",
@@ -31,6 +32,8 @@
     "eslint": "^9.39.2",
     "tsx": "^4.20.5",
     "typescript": "~5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "@types/ws": "^8.5.10",
+    "@cloudflare/workers-types": "^4.20250617.0"
   }
 }

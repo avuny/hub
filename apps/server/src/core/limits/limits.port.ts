@@ -1,7 +1,7 @@
 import { limitReached, type LimitReached, type LimitValues } from "@avuny/hub-contracts"
 
 /**
- * Services call this port, never process.env. Order in a service: permission check, then limits,
+ * Services call this port, never raw env. Order in a service: permission check, then limits,
  * then business rules. Backed by env values today; a plan system can replace the backend.
  */
 export interface Limits {

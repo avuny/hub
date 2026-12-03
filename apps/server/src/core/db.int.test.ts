@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { sql } from "drizzle-orm"
 import { coreTenants, createDb, runMigrations } from "@avuny/hub-db"
+import { createStaticConfig, parseEnv } from "./ports/config.port.js"
 import { createApp } from "../app.js"
 
 // Needs the test database: pnpm test:db:up (see docs/TESTING.md).
@@ -34,7 +35,7 @@ describe("database and migrations", () => {
 
   it("GET /health reports the database as up", async () => {
     const app = createApp({
-      corsOrigins: [],
+      config: createStaticConfig(parseEnv({ DATABASE_URL: url })),
       checkDb: async () => {
         await db.execute(sql`select 1`)
         return true

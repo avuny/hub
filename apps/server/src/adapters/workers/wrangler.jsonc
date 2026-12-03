@@ -1,0 +1,10 @@
+{
+  // Workers entry skeleton (issue #17). Not deployed yet; the host spike (#18) hardens it.
+  "name": "avuny-hub",
+  "main": "src/entry.workers.ts",
+  "compatibility_date": "2026-12-03",
+  "durable_objects": {
+    "bindings": [{ "name": "REALTIME_ROOM", "class_name": "RealtimeRoomDurableObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RealtimeRoomDurableObject"] }]
+}
