@@ -1,4 +1,4 @@
-// copied from avuny/books packages/ui/src/blocks/data-table/data-table.tsx @ 686e379
+// adapted from avuny/books packages/ui/src/blocks/data-table/data-table.tsx @ 686e379: rows with onRowClick are focusable and activate on Enter/Space (owner review on hub #33)
 "use client"
 
 import * as React from "react"
@@ -122,10 +122,21 @@ export function DataTable<TData>({
                   key={row.id}
                   data-state={row.getIsSelected() ? "selected" : undefined}
                   className={cn(onRowClick && "cursor-pointer")}
+                  tabIndex={onRowClick ? 0 : undefined}
                   onClick={
                     onRowClick
                       ? (event) => {
                           if (isInteractiveTarget(event.target)) return
+                          onRowClick(row.original)
+                        }
+                      : undefined
+                  }
+                  onKeyDown={
+                    onRowClick
+                      ? (event) => {
+                          if (event.key !== "Enter" && event.key !== " ") return
+                          if (isInteractiveTarget(event.target)) return
+                          event.preventDefault()
                           onRowClick(row.original)
                         }
                       : undefined
