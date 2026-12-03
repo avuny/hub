@@ -1,21 +1,31 @@
 # Roles: implementation plan
 
-Follows `.agents/workflows/new-module.md`. One task per commit or small group (docs/GIT.md). Each phase ends at a gate; a gate is ticked only with evidence in PROGRESS.md.
+Follows `.agents/workflows/new-module.md`. One task per commit or small group (docs/GIT.md). Each phase ends at a gate; a gate is ticked only with evidence in PROGRESS.md. Shared conventions: [P1-CONVENTIONS.md](../P1-CONVENTIONS.md). Spec: [SPEC.md](./SPEC.md).
+
+Issue: #10, #6. Suggested owner: Avuny-Bot-008 (AGENTS.md section 9; the live split is on Fleet Sync #4). Code location: `apps/server/src/core/roles/`.
 
 | Phase | Tasks | Gate (done when) |
 |---|---|---|
-| 0 Read | Read AGENTS.md, SPEC, issue; check existing code before writing | Open decisions logged with defaults |
-| 1 Registry and contracts | Registry entries (en and ar), events lock, contracts schemas and errors | `pnpm --filter @avuny/hub-contracts test` green |
-| 2 Database | Tables with `tenant_id`, `pnpm db:generate`, SQL committed | Migration applies on the test DB |
-| 3 Server | Repository, service (`Result`), error map, routes, mount in `app.ts`, activity entries | typecheck, lint, unit green |
-| 4 Server tests | Unit with fakes; route integration: 401, 403, 404 other tenant, 409 limits, isolation | `pnpm test:int` green |
-| 5 Web (skip if server-only) | OpenAPI and client regenerate, screens, en and ar, 360 px and 1280 px, screenshots in PR | Manual RTL check done |
-| 6 Close | PROGRESS, registry row in docs/features/REGISTRY.md, ADR if a decision was made, PR to `dev` | CI green, definition of done below |
+| 0 Read | AGENTS.md, P1-CONVENTIONS, rbac rule and skill, this SPEC, issue #10 | decisions R1 to R3 logged |
+| 1 Contracts | ROLE-01 | contracts tests |
+| 2 Database | ROLE-02 | seed idempotent |
+| 3 Server | ROLE-03, ROLE-04 | typecheck, lint, unit |
+| 4 Server tests | ROLE-05 | int green |
+| 5 Web | ROLE-06 | RTL check |
+| 6 Close | ROLE-07 | CI green |
 
 ## Task list
-Spec: [SPEC.md](./SPEC.md). Code goes where `docs/templates/MODULE-LAYOUT.md` says.
+Task ids are used in PROGRESS.md. Order inside a phase is free unless a task says otherwise. Write isolation tests before feature code for anything touching permissions.
 
-Fill in with ids `<MOD>-01` ... and a "done when" for each.
+| ID | Phase | Task | Done when |
+|---|---|---|---|
+| ROLE-01 | 1 | Contracts `packages/contracts/src/roles/` (role, statement, catalog entry, bodies, errors, locales incl. `actions.*` words). Registry: nothing new. | contracts tests green; test fails when an action word lacks Arabic |
+| ROLE-02 | 2 | Migration `core_roles`, `core_role_permissions` (part of #6) and the idempotent seed with dry run and `--apply` using `expandSystemRole`. | Seed test: idempotent, dry run prints removals, `--apply` removes |
+| ROLE-03 | 3 | Service: catalog, list, get, create, update, delete with statement validation, guard (via `assertGrantsAll`), bot restriction, in-use check, cache invalidation. | Unit tests R1 to R11 |
+| ROLE-04 | 3 | Routes, error map, mount; permission catalog route. | OpenAPI prints six routes |
+| ROLE-05 | 4 | Isolation and guard tests first (AC3, AC8), then route tests AC1 to AC12. | `pnpm test:int` green |
+| ROLE-06 | 5 | Web: roles list, editor with three-state picker (issue #15). | Manual RTL check, screenshots |
+| ROLE-07 | 6 | Close: PROGRESS, REGISTRY, PR. | Definition of done |
 
 ## Definition of done
-Checklist in `docs/templates/MODULE-TEST-PLAN.md` plus: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm check:core`, `pnpm test:int`.
+Checklist in `docs/templates/MODULE-TEST-PLAN.md` and [TEST-PLAN.md](./TEST-PLAN.md), plus: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm check:core`, `pnpm test:int`. See P1-CONVENTIONS section 11.

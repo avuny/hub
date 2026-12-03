@@ -1,21 +1,32 @@
 # Invites: implementation plan
 
-Follows `.agents/workflows/new-module.md`. One task per commit or small group (docs/GIT.md). Each phase ends at a gate; a gate is ticked only with evidence in PROGRESS.md.
+Follows `.agents/workflows/new-module.md`. One task per commit or small group (docs/GIT.md). Each phase ends at a gate; a gate is ticked only with evidence in PROGRESS.md. Shared conventions: [P1-CONVENTIONS.md](../P1-CONVENTIONS.md). Spec: [SPEC.md](./SPEC.md).
+
+Issue: #12. Suggested owner: Avuny-Bot-008 (AGENTS.md section 9; the live split is on Fleet Sync #4). Code location: `apps/server/src/core/invites/`.
 
 | Phase | Tasks | Gate (done when) |
 |---|---|---|
-| 0 Read | Read AGENTS.md, SPEC, issue; check existing code before writing | Open decisions logged with defaults |
-| 1 Registry and contracts | Registry entries (en and ar), events lock, contracts schemas and errors | `pnpm --filter @avuny/hub-contracts test` green |
-| 2 Database | Tables with `tenant_id`, `pnpm db:generate`, SQL committed | Migration applies on the test DB |
-| 3 Server | Repository, service (`Result`), error map, routes, mount in `app.ts`, activity entries | typecheck, lint, unit green |
-| 4 Server tests | Unit with fakes; route integration: 401, 403, 404 other tenant, 409 limits, isolation | `pnpm test:int` green |
-| 5 Web (skip if server-only) | OpenAPI and client regenerate, screens, en and ar, 360 px and 1280 px, screenshots in PR | Manual RTL check done |
-| 6 Close | PROGRESS, registry row in docs/features/REGISTRY.md, ADR if a decision was made, PR to `dev` | CI green, definition of done below |
+| 0 Read | AGENTS.md, P1-CONVENTIONS, auth SPEC, this SPEC, books invitation module, issue #12 | decisions I1 to I5 logged |
+| 1 Contracts | INV-01 | contracts tests, lock updated |
+| 2 Database | INV-02 | constraints tested |
+| 3 Server | INV-03 to INV-05 | typecheck, lint, unit |
+| 4 Server tests | INV-06 | int green |
+| 5 Web | INV-07 | RTL check |
+| 6 Close | INV-08 | CI green |
 
 ## Task list
-Spec: [SPEC.md](./SPEC.md). Code goes where `docs/templates/MODULE-LAYOUT.md` says.
+Task ids are used in PROGRESS.md. Order inside a phase is free unless a task says otherwise. Write isolation tests before feature code for anything touching permissions.
 
-Fill in with ids `<MOD>-01` ... and a "done when" for each.
+| ID | Phase | Task | Done when |
+|---|---|---|---|
+| INV-01 | 1 | Contracts `packages/contracts/src/invites/` (schemas, errors, locales incl. email templates). Registry: add event `invite.declined` to the `invite` module, then `UPDATE_EVENTS_LOCK=1 pnpm --filter @avuny/hub-contracts test` and commit `events.lock.json`. Add `502` to the `ErrorMap` union. | contracts tests green; lock updated |
+| INV-02 | 2 | Migration `core_invitations` with checks and partial unique indexes (part of #6; add `declined` status and timestamps). | Constraint tests |
+| INV-03 | 3 | Service: create (order in R2, email send inside the transaction boundary with rollback), list, revoke, `countPending`, `revokePendingCreatedBy`, expire job. | Unit tests R1 to R5, R10 to R13 |
+| INV-04 | 3 | Accept flows: link accept (account creation, session creation shared with auth) and username accept, decline; row lock for single use. | Unit tests R6 to R9, R14 |
+| INV-05 | 3 | Routes, error map, mount; rate limits. | OpenAPI prints seven routes |
+| INV-06 | 4 | Isolation tests first (AC15), then route tests AC1 to AC17 including concurrent accept. | `pnpm test:int` green |
+| INV-07 | 5 | Web: invite dialog, pending list, landing page, invitee inbox (issues #14, #15). | Manual RTL check |
+| INV-08 | 6 | Close: PROGRESS, REGISTRY, ADR 0005 (books invitation copy with commit), PR (Closes #12). | Definition of done |
 
 ## Definition of done
-Checklist in `docs/templates/MODULE-TEST-PLAN.md` plus: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm check:core`, `pnpm test:int`.
+Checklist in `docs/templates/MODULE-TEST-PLAN.md` and [TEST-PLAN.md](./TEST-PLAN.md), plus: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm check:core`, `pnpm test:int`. See P1-CONVENTIONS section 11.

@@ -1,39 +1,83 @@
-# Workspaces (tenant): module spec
+# Workspaces: module spec
 
-> Stub. A workspace is the tenant. Users create workspaces up to the env limit. Code says tenant, API and UI say workspace (ADR 0004).
-> Status: not started. The bot that picks this up fills the sections below from the Hub spec before writing code.
-
+> The tenant. Create, list, read, rename, limits report and the activity feed. Code says `tenant`, API and UI say `workspace` (ADR 0004).
 
 | | |
 |---|---|
-| Version | 0.1 stub · 2026-12-02 |
-| Status | proposed |
+| Version | 1.0 · 2026-12-03 |
+| Status | planned |
 | Phase | P1 |
 | Issue | #9 |
-| Hub spec | docs/spec/HUB-SPEC.md sections 3B, 3C, 5.1 |
-| Registry keys | tenant (`packages/contracts/src/product.registry.ts`) |
-| Core-shaped | yes (tables `core_*`, server code in `apps/server/src/core/workspaces/`) |
-| Depends on | modules and ports |
+| Hub spec | docs/spec/HUB-SPEC.md sections 3B, 3C, 5.1, 12 items 1, 7, 8 |
+| Registry keys | `read:tenant`, `update:tenant`, `delete:tenant` (no endpoint in P1), `read:activity-log`; events `workspace.created`, `workspace.updated` |
+| Core-shaped | yes (`apps/server/src/core/tenants/`, table `core_tenants`) |
+| Depends on | auth (middleware, permission service, activity log), members-identities (owner member row), limits port |
 
 ## 0. Reading order
-AGENTS.md, then this file sections 1 to 3, then the section for the current phase. Decisions in `docs/decisions/` win over the Hub spec.
+`AGENTS.md`, [P1-CONVENTIONS.md](../P1-CONVENTIONS.md), this file sections 1 to 6. #9 is the first full module and becomes the reference pattern: when done, update `AGENTS.md` section 6 and `.agents/skills/api-hono-routes/SKILL.md` with what you learned (issue requirement).
 
 ## 1. Goals and non-goals
+Goals: a signed-in user can create workspaces up to the limit, switch between those they belong to, read and rename a workspace, see limit usage, and (with permission) read the activity log. Every other table hangs off the tenant id.
+Non-goals: deleting a workspace, transferring ownership, workspace slugs or custom domains, billing, per-workspace settings beyond the name, public signup of other people (invites do that).
+
 ## 2. Domain model and boundaries
-What this module owns and must not touch. Other modules are reached only through their exported service or port.
+Owns `core_tenants`, the `tenant` scope resolver, the limits report endpoint and the activity read endpoint. Creating a workspace also creates the owner member: it calls the members module's `createOwnerMember` service function inside the same transaction (no direct table writes to `core_tenant_members`). It does not touch projects: the limits report asks projects through the usage provider registry.
+
 ## 3. Lifecycle and status model
-States, transitions, who may trigger each.
+A workspace has no status in P1: it exists until a future delete feature. Creator becomes owner at creation.
+
 ## 4. Business rules
-Numbered R1, R2, ... Tests cite these ids.
+- R1. Name is trimmed, 1 to 80 characters, any unicode text, not unique.
+- R2. Create is for **sessions only**. Service order: authenticated session, limit `workspaces_per_user` (count of `core_tenants` with `created_by = userId`), then create. Beyond the limit: `409 limit_reached` with `{ limit: "workspaces_per_user", max }`.
+- R3. Create in one transaction: insert the tenant, create the owner member (`kind human`, `is_owner true`, `name` = the user's username, `user_id` set), write `workspace.created` (actor = the new owner member).
+- R4. The creator is the owner. Owners have implicit full access; no `Administrator` assignment is created (issue #9).
+- R5. `GET /workspaces`: session principal lists workspaces where the user has an **active** member row. A token principal lists only its own workspace (one item). Each item says whether the caller is owner and gives the member id.
+- R6. `GET /workspaces/{wid}`: any active member may read the name and their own membership. It does not require `read:tenant`, so a member who only holds a project-scoped role (invited to one project) can still open the workspace. `read:tenant` stays in the catalog and gates workspace-wide reads in other modules (decision W3).
+- R7. `PATCH /workspaces/{wid}` needs `update:tenant` at tenant scope, changes only `name`, sets `updated_at`, writes `workspace.updated` with metadata `{ from, to }`.
+- R8. `GET /workspaces/{wid}/limits` (any active member): the list of `{ key, max, used }` for the keys that have a registered usage provider: `projects_per_workspace` (non-archived projects), `members_per_workspace` (active members plus pending invites), and later chat group limits. The per-user key is reported on `GET /workspaces` as `limit: { key, max, used }`.
+- R9. `GET /workspaces/{wid}/activity` needs `read:activity-log`. Newest first, cursor pagination, `limit` default 50 max 100. The cursor is an opaque base64url of `(createdAt, id)`. A bad cursor is `422 validation_failed`.
+- R10. Another workspace's id, or one the caller does not belong to, is `404 workspace_not_found`, never 403.
+- R11. No endpoint returns another member's email in the activity feed (metadata never holds emails).
+
 ## 5. Database
-Tables (`core_*` or `hub_*`), columns, constraints, indexes. `tenant_id` on every table from the first migration. Ids, timestamps and soft-delete follow ADR 0001.
+`core_tenants` (exists: id, name, created_at). Migration adds: `created_by uuid not null references core_users(id)`, `updated_at timestamptz not null default now()`. Index on `created_by`. Keep `id` as the tenant id used in every `tenant_id` column. Existing rows (scaffold only) need a backfill: the scaffold has no data, so make the column not null from the start (the migration is regenerated by drizzle; if the test DB has old rows the migration fails loudly, which is intended).
+
 ## 6. Contracts and API
-Schemas in `packages/contracts/src/<module>/`. Endpoints under `/api/v1`, request and response, error codes (snake_case), permission per endpoint, limit checks, idempotency. Order in services: permission, limits, business rules.
+Schemas in `packages/contracts/src/workspaces/`: `WorkspaceSchema { id, name, createdAt, isOwner, memberId }`, `CreateWorkspaceBodySchema { name }`, `UpdateWorkspaceBodySchema { name }`, `LimitUsageSchema { key, max, used }`, `ActivityItemSchema { id, action, resource, resourceId, actorMemberId, actorName, metadata, createdAt }`.
+
+| Method and path | Permission | Body | Success | Errors |
+|---|---|---|---|---|
+| `GET /workspaces` [listWorkspaces] | session or token | none | 200 `{ items: Workspace[], limit?: LimitUsage }` (`limit` only for sessions) | 401 |
+| `POST /workspaces` [createWorkspace] | session only | `{ name }` | 201 `Workspace` | 401, 403 `session_required`, 409 `limit_reached`, 422 |
+| `GET /workspaces/{wid}` [getWorkspace] | active member | none | 200 `Workspace` | 401, 404 |
+| `PATCH /workspaces/{wid}` [updateWorkspace] | `update:tenant` | `{ name }` | 200 `Workspace` | 401, 403, 404, 422 |
+| `GET /workspaces/{wid}/limits` [getWorkspaceLimits] | active member | none | 200 `{ items: LimitUsage[] }` | 401, 404 |
+| `GET /workspaces/{wid}/activity` [listActivity] | `read:activity-log` | query `cursor?`, `limit?` | 200 `{ items: ActivityItem[], nextCursor: string \| null }` | 401, 403, 404, 422 |
+
+Error codes (module): `workspace_not_found` 404, `limit_reached` 409, `session_required` 403.
+
 ## 7. Permissions, events and limits
-Resources and actions added to the registry, default grants for system roles, activity events (never renamed once shipped), limit keys.
+Permissions: existing `read:tenant`, `update:tenant`, `delete:tenant` and `read:activity-log`. Default grants already in the registry: Member and Viewer get `read:tenant`; only Administrator (and the owner) get `update:tenant` and `read:activity-log`. Events: `workspace.created`, `workspace.updated` (both already in the registry and the lock). Limits: `workspaces_per_user` (3, `HUB_MAX_WORKSPACES_PER_USER`).
+
 ## 8. UI
-Screens, forms, copy keys (en and ar), empty and error states, RTL notes. Write "none" for server-only modules.
+Issue #14. Real `TenantSwitcher` in `apps/web/src/shell/` (labels from `productRegistry.tenant.labels`): list, current marker, "Create workspace", and an invitations inbox entry (from the invites module). Create dialog: name field, shows "N of M workspaces" from `GET /workspaces` `limit`, handles `409 limit_reached` with a message and no retry button. Settings page: rename (needs `update:tenant`, otherwise read only). Activity page (issue #15): table newest first, "Load more" using `nextCursor`, action text from locale keys `activity.<action>`. Copy keys: `workspace.create.title`, `workspace.create.nameLabel`, `workspace.limit.reached`, `workspace.settings.rename`, `activity.empty`. States: empty (no workspace yet: show the create dialog first), loading, error with retry.
+
 ## 9. Acceptance criteria
-Numbered AC1, AC2, ... Each one maps to a test in TEST-PLAN.md.
+- AC1. Create workspaces up to the env limit; the next gives 409 `limit_reached` with `limit` and `max`; env override works in tests (R2, spec 12.1).
+- AC2. Creating a workspace creates exactly one owner member for the creator in the same transaction; a failure rolls both back (R3).
+- AC3. `GET /workspaces` lists only the caller's workspaces; a token principal sees only its own (R5).
+- AC4. Another workspace's id gives 404 for read, patch, limits and activity (R10, spec 12.7).
+- AC5. A member with only a project-scoped role can read the workspace (R6).
+- AC6. `PATCH` needs `update:tenant`: a Member gets 403, Administrator and owner succeed; the activity row has actor and `{ from, to }` (R7, spec 12.8).
+- AC7. `GET /limits` reports used values that match the data (create 2 projects, expect `used: 2`) (R8).
+- AC8. Activity: newest first, cursor pages do not repeat or skip rows when two rows share a timestamp, 403 without `read:activity-log` (R9).
+- AC9. A token principal calling `POST /workspaces` gets 403 `session_required` (R2).
+- AC10. No secrets in activity metadata (R11, spec 12.8).
+
 ## 10. Open decisions
-Decision, recommended default, status (open / confirmed by Khaled with date). Do not block on an open one unless it says so.
+| ID | Decision | Default | Status |
+|---|---|---|---|
+| W1 | Delete a workspace and transfer ownership (permission `delete:tenant` exists, no endpoint in the spec) | no endpoint in P1 | open (owner) |
+| W2 | Limit `workspaces_per_user` counts workspaces the user created (not those they joined) | as written | open (matches spec 3C "create up to") |
+| W3 | Workspace read is membership only (not `read:tenant`) so scoped-only invitees work | as written | open |
+| W4 | Owner member `name` equals the username at creation time | as written | open |
