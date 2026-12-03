@@ -18,7 +18,7 @@ Protect correctness and project constraints while spending review effort where t
 - Inspect the changed paths first. Read only the relevant requirements and source context; do not reload broad docs or the whole repository without a reason.
 - Review every behavior-bearing changed file. Prioritize high-risk files, but do not call a partial inspection exhaustive.
 - Report only actionable, evidence-backed findings. Do not turn preferences, speculative risks, or already-fixed issues into blockers.
-- Keep contributor ownership intact: request changes on the existing PR; do not silently edit its branch, force-push, bypass CI, or merge a PR you authored.
+- Keep contributor ownership intact: request changes on the existing PR; do not silently edit its branch, force-push, bypass CI, or merge a PR you authored, except a docs-only PR, which the repo exempts from the no-self-merge rule (see `AGENTS.md` and `.agents/rules/40-bot-coordination.md`).
 - Keep the official review record in GitHub. Use inline review comments for precise findings when available; use a concise PR Conversation comment for cross-file guidance, coordination, or when GitHub prevents a formal review (for example, reviewing your own PR). Be transparent about which kind of review was actually submitted.
 
 ## The seven review gates
@@ -100,7 +100,7 @@ Before posting, ask: "Can the contributor reproduce this from the evidence I cit
 - **Approve** only when all seven applicable gates pass and the reviewer is not the PR author.
 - If formal review is rejected because the reviewer is the PR author, do not keep retrying. Use a clearly titled PR Conversation comment and state that formal approval/request-changes was unavailable. The PR still needs an independent reviewer.
 - A top-level comment is appropriate for cross-file requests, rebase instructions, or status notes; avoid posting the same finding both inline and again as a duplicate top-level list.
-- Merge only when explicitly delegated by the repo workflow/owner, all gates pass, required checks are green, dependency order is satisfied, and GitHub confirms the merge. Never self-merge.
+- Merge only when explicitly delegated by the repo workflow/owner, all gates pass, required checks are green, dependency order is satisfied, and GitHub confirms the merge. Never self-merge, except a docs-only PR, which the repo exempts (`AGENTS.md`, `.agents/rules/40-bot-coordination.md`). If those files and this one differ, the repo rule wins.
 
 ## Re-review after updates
 
