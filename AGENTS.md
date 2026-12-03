@@ -82,6 +82,7 @@ Low-memory boxes: `pnpm turbo typecheck lint test --concurrency=2` (parallel `ts
 | Write route integration tests | `.agents/skills/api-integration-tests/SKILL.md`, `docs/TESTING.md` |
 | Build web screens | `.agents/rules/30-web-features.md`, `.agents/rules/50-i18n-rtl-a11y.md`, `docs/FRONTEND.md` |
 | Work with other bots, git or issues | `.agents/rules/40-bot-coordination.md`, `docs/GIT.md` |
+| Review one PR or a batch of PRs | `.agents/rules/45-pr-review.md`, `.agents/workflows/review-pr.md`, `.agents/skills/pr-review/SKILL.md` |
 | Record a decision | `docs/decisions/` (short ADR, next number) |
 
 ## 7. Multi-bot coordination (short)
