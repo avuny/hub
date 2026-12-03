@@ -1,4 +1,4 @@
-// copied from avuny/books packages/ui/src/components/dialog.tsx @ 686e379
+// adapted from avuny/books packages/ui/src/components/dialog.tsx @ 686e379: close labels are injected (closeLabel), no hard-coded English (owner review on hub #34)
 "use client"
 
 import * as React from "react"
@@ -44,10 +44,16 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  /** Accessible name of the icon-only close control. Required while the close button shows; pass a localized string. */
+  closeLabel?: string
 }) {
+  if (showCloseButton && !closeLabel) {
+    throw new Error("DialogContent: closeLabel is required when showCloseButton is true")
+  }
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -72,7 +78,7 @@ function DialogContent({
             }
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{closeLabel}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -93,11 +99,17 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 function DialogFooter({
   className,
   showCloseButton = false,
+  closeLabel,
   children,
   ...props
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean
+  /** Text of the footer close button. Required when showCloseButton is true; pass a localized string. */
+  closeLabel?: string
 }) {
+  if (showCloseButton && !closeLabel) {
+    throw new Error("DialogFooter: closeLabel is required when showCloseButton is true")
+  }
   return (
     <div
       data-slot="dialog-footer"
@@ -110,7 +122,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close render={<Button variant="outline" />}>
-          Close
+          {closeLabel}
         </DialogPrimitive.Close>
       )}
     </div>

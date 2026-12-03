@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { DialogContent, DialogFooter, Dialog } from "../../components/dialog"
 import { Modal } from "./index"
 
 afterEach(cleanup)
@@ -11,14 +12,14 @@ const trigger = <button type="button">Open dialog</button>
 describe("Modal", () => {
   it("is controlled: renders children only while open", () => {
     const { rerender } = render(
-      <Modal open={false} onOpenChange={() => {}} trigger={trigger}>
+      <Modal closeLabel="Close" open={false} onOpenChange={() => {}} trigger={trigger}>
         body text
       </Modal>
     )
     expect(screen.queryByText("body text")).toBeNull()
 
     rerender(
-      <Modal open={true} onOpenChange={() => {}} trigger={trigger}>
+      <Modal closeLabel="Close" open={true} onOpenChange={() => {}} trigger={trigger}>
         body text
       </Modal>
     )
@@ -28,7 +29,7 @@ describe("Modal", () => {
   it("calls onOpenChange(true) when the trigger is activated", () => {
     const onOpenChange = vi.fn()
     render(
-      <Modal open={false} onOpenChange={onOpenChange} trigger={trigger}>
+      <Modal closeLabel="Close" open={false} onOpenChange={onOpenChange} trigger={trigger}>
         body text
       </Modal>
     )
@@ -41,7 +42,7 @@ describe("Modal", () => {
   it("calls onOpenChange(false) when the close control is activated", () => {
     const onOpenChange = vi.fn()
     render(
-      <Modal open={true} onOpenChange={onOpenChange} trigger={trigger}>
+      <Modal closeLabel="Close" open={true} onOpenChange={onOpenChange} trigger={trigger}>
         body text
       </Modal>
     )
@@ -49,5 +50,43 @@ describe("Modal", () => {
     // Base UI calls onOpenChange(open, eventDetails).
     expect(onOpenChange).toHaveBeenCalledOnce()
     expect(onOpenChange.mock.calls[0]?.[0]).toBe(false)
+  })
+})
+
+describe("localized close labels (review on #34)", () => {
+  it("Modal icon-only close control uses the injected Arabic label", () => {
+    render(
+      <Modal open onOpenChange={() => {}} trigger={trigger} closeLabel="إغلاق">
+        body
+      </Modal>
+    )
+    expect(screen.getByRole("button", { name: "إغلاق" })).toBeTruthy()
+    expect(screen.queryByText("Close")).toBeNull()
+  })
+
+  it("DialogFooter close button uses the injected Arabic label", () => {
+    render(
+      <Dialog open>
+        <DialogContent showCloseButton={false}>
+          <DialogFooter showCloseButton closeLabel="إغلاق" />
+        </DialogContent>
+      </Dialog>
+    )
+    expect(screen.getByRole("button", { name: "إغلاق" })).toBeTruthy()
+    expect(screen.queryByText("Close")).toBeNull()
+  })
+
+  it("both controls close the dialog and fail loudly without a label", () => {
+    const onOpenChange = vi.fn()
+    render(
+      <Modal open onOpenChange={onOpenChange} trigger={trigger} closeLabel="إغلاق">
+        body
+      </Modal>
+    )
+    fireEvent.click(screen.getByRole("button", { name: "إغلاق" }))
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything())
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {})
+    expect(() => render(<Dialog open><DialogContent /></Dialog>)).toThrow(/closeLabel/)
+    spy.mockRestore()
   })
 })
