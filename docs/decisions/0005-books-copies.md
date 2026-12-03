@@ -42,7 +42,7 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/components/input.tsx` | `packages/ui/src/components/input.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/label.tsx` | `packages/ui/src/components/label.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/popover.tsx` | `packages/ui/src/components/popover.tsx` | copied at books dev `686e379`; none |
-| `packages/ui/src/components/sheet.tsx` | `packages/ui/src/components/sheet.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; `closeLabel` prop injected (type-required while the close button shows), no hard-coded English "Close" |
+| `packages/ui/src/components/sheet.tsx` | `packages/ui/src/components/sheet.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; `closeLabel` prop injected (type-required while the close button shows), no hard-coded English "Close"; close button uses logical `end-3` for RTL |
 | `packages/ui/src/components/skeleton.tsx` | `packages/ui/src/components/skeleton.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/table.tsx` | `packages/ui/src/components/table.tsx` | copied at books dev `686e379`; none |
 
