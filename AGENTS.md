@@ -74,7 +74,7 @@ Low-memory boxes: `pnpm turbo typecheck lint test --concurrency=2` (parallel `ts
 | You are asked to | Open |
 |---|---|
 | Add or change a port, adapter or host entry | `docs/architecture/PORTS.md`, `docs/decisions/0007-host-agnostic-ports-and-adapters.md` |
-| Understand the layers | `.agents/rules/00-architecture.md` |
+| Understand the layers, or where a module's files go | `.agents/rules/00-architecture.md`, and `docs/templates/MODULE-LAYOUT.md` for paths (it wins if they differ) |
 | Touch core-shaped code or the shell | `.agents/rules/05-core-boundary.md` |
 | Add a module, schema, error code or permission | `.agents/workflows/new-module.md`, `.agents/skills/contracts-module/SKILL.md` |
 | Add or change an endpoint | `.agents/skills/api-hono-routes/SKILL.md`, `.agents/rules/20-api-routes.md` |
