@@ -23,7 +23,7 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/blocks/data-table/data-table-filter-utils.ts` | `packages/ui/src/blocks/data-table/data-table-filter-utils.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/data-table/data-table-filter.tsx` | `packages/ui/src/blocks/data-table/data-table-filter.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/data-table/data-table-menu-button.tsx` | `packages/ui/src/blocks/data-table/data-table-menu-button.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
-| `packages/ui/src/blocks/data-table/data-table-mobile-card.tsx` | `packages/ui/src/blocks/data-table/data-table-mobile-card.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-mobile-card.tsx` | `packages/ui/src/blocks/data-table/data-table-mobile-card.tsx` | adapted at books dev `686e379`: cards with `onClick` are focusable and activate on Enter/Space (owner review on #33, no class fit - port back to books); import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/data-table/data-table-pagination.tsx` | `packages/ui/src/blocks/data-table/data-table-pagination.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/data-table/data-table-row-actions.tsx` | `packages/ui/src/blocks/data-table/data-table-row-actions.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/data-table/data-table-search.tsx` | `packages/ui/src/blocks/data-table/data-table-search.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
@@ -31,7 +31,7 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/blocks/data-table/data-table-types.ts` | `packages/ui/src/blocks/data-table/data-table-types.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/data-table/data-table-utils.ts` | `packages/ui/src/blocks/data-table/data-table-utils.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/data-table/data-table-view-tabs.tsx` | `packages/ui/src/blocks/data-table/data-table-view-tabs.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
-| `packages/ui/src/blocks/data-table/data-table.tsx` | `packages/ui/src/blocks/data-table/data-table.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table.tsx` | `packages/ui/src/blocks/data-table/data-table.tsx` | adapted at books dev `686e379`: rows with `onRowClick` are focusable and activate on Enter/Space (owner review on #33, no class fit - port back to books); import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/data-table/index.ts` | `packages/ui/src/blocks/data-table/index.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/data-table/use-data-table.ts` | `packages/ui/src/blocks/data-table/use-data-table.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/alert-dialog.tsx` | `packages/ui/src/components/alert-dialog.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
@@ -45,8 +45,8 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/components/sheet.tsx` | `packages/ui/src/components/sheet.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/components/skeleton.tsx` | `packages/ui/src/components/skeleton.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/table.tsx` | `packages/ui/src/components/table.tsx` | copied at books dev `686e379`; none |
-| `packages/ui/src/components/dialog.tsx` | `packages/ui/src/components/dialog.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
-| `packages/ui/src/blocks/modal/index.tsx` | `packages/ui/src/blocks/modal/index.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/components/dialog.tsx` | `packages/ui/src/components/dialog.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; `closeLabel` prop injected for DialogContent and DialogFooter, no hard-coded English "Close" |
+| `packages/ui/src/blocks/modal/index.tsx` | `packages/ui/src/blocks/modal/index.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; required `closeLabel` prop passed to DialogContent |
 | `packages/ui/src/blocks/multi-step/lib/steps.ts` | `packages/ui/src/blocks/multi-step/lib/steps.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/multi-step/lib/steps.test.ts` | `packages/ui/src/blocks/multi-step/lib/steps.test.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/multi-step/hooks/use-multi-step.ts` | `packages/ui/src/blocks/multi-step/hooks/use-multi-step.ts` | copied at books dev `686e379`; none |
