@@ -21,8 +21,8 @@ import { createTestMember, createTestTenant } from "../testing/helpers.js"
 const url = process.env.TEST_DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/avuny_hub_test"
 const { db, close } = createDb(url, { max: 2 })
 
-/** Global auth tables carry no tenant_id by design (issue #6, hub spec 3B). */
-const GLOBAL_TABLES = new Set(["core_users", "core_sessions"])
+/** Global auth tables and the tenant table itself carry no tenant_id (issue #6, hub spec 3B). */
+const GLOBAL_TABLES = new Set(["core_users", "core_sessions", "core_tenants"])
 
 describe("identity data model (issue #6)", () => {
   beforeAll(async () => {
