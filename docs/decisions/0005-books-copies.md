@@ -15,5 +15,35 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/lib/use-api-form.ts`, `packages/ui/src/lib/use-api-form.test.tsx` | same paths | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/types.ts` | `packages/ui/src/blocks/types.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/form/form-shell.tsx` | `packages/ui/src/blocks/form/form-shell.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/confirm-dialog.tsx` | `packages/ui/src/blocks/data-table/confirm-dialog.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-active-filters.tsx` | `packages/ui/src/blocks/data-table/data-table-active-filters.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-bulk-bar.tsx` | `packages/ui/src/blocks/data-table/data-table-bulk-bar.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-column-header.tsx` | `packages/ui/src/blocks/data-table/data-table-column-header.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-columns.tsx` | `packages/ui/src/blocks/data-table/data-table-columns.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-filter-utils.ts` | `packages/ui/src/blocks/data-table/data-table-filter-utils.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/data-table/data-table-filter.tsx` | `packages/ui/src/blocks/data-table/data-table-filter.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-menu-button.tsx` | `packages/ui/src/blocks/data-table/data-table-menu-button.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-mobile-card.tsx` | `packages/ui/src/blocks/data-table/data-table-mobile-card.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-pagination.tsx` | `packages/ui/src/blocks/data-table/data-table-pagination.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-row-actions.tsx` | `packages/ui/src/blocks/data-table/data-table-row-actions.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-search.tsx` | `packages/ui/src/blocks/data-table/data-table-search.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-toolbar.tsx` | `packages/ui/src/blocks/data-table/data-table-toolbar.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table-types.ts` | `packages/ui/src/blocks/data-table/data-table-types.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/data-table/data-table-utils.ts` | `packages/ui/src/blocks/data-table/data-table-utils.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/data-table/data-table-view-tabs.tsx` | `packages/ui/src/blocks/data-table/data-table-view-tabs.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/data-table.tsx` | `packages/ui/src/blocks/data-table/data-table.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/data-table/index.ts` | `packages/ui/src/blocks/data-table/index.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/blocks/data-table/use-data-table.ts` | `packages/ui/src/blocks/data-table/use-data-table.ts` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/alert-dialog.tsx` | `packages/ui/src/components/alert-dialog.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/components/badge.tsx` | `packages/ui/src/components/badge.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/button.tsx` | `packages/ui/src/components/button.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/checkbox.tsx` | `packages/ui/src/components/checkbox.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/dropdown-menu.tsx` | `packages/ui/src/components/dropdown-menu.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/input.tsx` | `packages/ui/src/components/input.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/label.tsx` | `packages/ui/src/components/label.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/popover.tsx` | `packages/ui/src/components/popover.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/sheet.tsx` | `packages/ui/src/components/sheet.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/components/skeleton.tsx` | `packages/ui/src/components/skeleton.tsx` | copied at books dev `686e379`; none |
+| `packages/ui/src/components/table.tsx` | `packages/ui/src/components/table.tsx` | copied at books dev `686e379`; none |
 
 Not copied yet (P1 copies them, one module per PR, and adds rows here): auth (sessions, JWT, refresh), invitations, activity log, role module and permission checker, i18n helpers and shell components.
