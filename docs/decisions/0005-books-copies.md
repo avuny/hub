@@ -63,5 +63,32 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/test-setup.ts` | `packages/ui/src/test-setup.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/multi-step/AGENTS.md` | `packages/ui/src/blocks/multi-step/AGENTS.md` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
 | `packages/ui/src/blocks/settings/langauge-switcher.tsx` | `packages/ui/src/blocks/settings/langauge-switcher.tsx` | adapted at books dev `686e379`: locale list and labels are props (registry data, class: registry field) instead of books' `@avuny/i18n` import; `label` is the trigger's accessible name and the menu uses radio items (owner review on #36); import scope to `@avuny/hub-ui`; file name typo (`langauge`) kept to match books |
+| `packages/ui/src/components/sidebar.tsx` | `packages/ui/src/components/sidebar.tsx` | adapted at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui`; drawer title/description and trigger/rail labels injected, mobile close button hidden, physical right-*/text-left changed to logical end-*/text-start |
+| `packages/ui/src/components/avatar.tsx` | `packages/ui/src/components/avatar.tsx` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/components/kbd.tsx` | `packages/ui/src/components/kbd.tsx` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/components/command.tsx` | `packages/ui/src/components/command.tsx` | adapted at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui`; title/description required (no English defaults), close button always off |
+| `packages/ui/src/components/collapsible.tsx` | `packages/ui/src/components/collapsible.tsx` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/components/tooltip.tsx` | `packages/ui/src/components/tooltip.tsx` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/components/separator.tsx` | `packages/ui/src/components/separator.tsx` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/components/input-group.tsx` | `packages/ui/src/components/input-group.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/components/textarea.tsx` | `packages/ui/src/components/textarea.tsx` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/hooks/use-mobile.ts` | `packages/ui/src/hooks/use-mobile.ts` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/blocks/app-sidebar/app-sidebar.tsx` | `packages/ui/src/blocks/app-sidebar/app-sidebar.tsx` | adapted at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui`; navLabel required, railLabel added |
+| `packages/ui/src/blocks/app-sidebar/icons.tsx` | `packages/ui/src/blocks/app-sidebar/icons.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/index.ts` | `packages/ui/src/blocks/app-sidebar/index.ts` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/blocks/app-sidebar/nav-badge.tsx` | `packages/ui/src/blocks/app-sidebar/nav-badge.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/nav-group.test.tsx` | `packages/ui/src/blocks/app-sidebar/nav-group.test.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/nav-group.tsx` | `packages/ui/src/blocks/app-sidebar/nav-group.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/nav-leaf-item.tsx` | `packages/ui/src/blocks/app-sidebar/nav-leaf-item.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/nav-link.tsx` | `packages/ui/src/blocks/app-sidebar/nav-link.tsx` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/blocks/app-sidebar/nav-parent-item.tsx` | `packages/ui/src/blocks/app-sidebar/nav-parent-item.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/nav-sub-item.tsx` | `packages/ui/src/blocks/app-sidebar/nav-sub-item.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/nav-utils.test.ts` | `packages/ui/src/blocks/app-sidebar/nav-utils.test.ts` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/blocks/app-sidebar/nav-utils.ts` | `packages/ui/src/blocks/app-sidebar/nav-utils.ts` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/blocks/app-sidebar/sidebar-search-trigger.tsx` | `packages/ui/src/blocks/app-sidebar/sidebar-search-trigger.tsx` | adapted at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui`; placeholder required (no English default) |
+| `packages/ui/src/blocks/app-sidebar/sidebar-user-menu.test.tsx` | `packages/ui/src/blocks/app-sidebar/sidebar-user-menu.test.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/sidebar-user-menu.tsx` | `packages/ui/src/blocks/app-sidebar/sidebar-user-menu.tsx` | copied at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/blocks/app-sidebar/types.ts` | `packages/ui/src/blocks/app-sidebar/types.ts` | copied at books dev `f33158b8`; none |
+| `packages/ui/src/blocks/app-sidebar/workspace-switcher.tsx` | `packages/ui/src/blocks/app-sidebar/workspace-switcher.tsx` | adapted at books dev `f33158b8`; import scope `@workspace/ui` to `@avuny/hub-ui`; labels required in full (no English defaults) |
 
 Not copied yet (P1 copies them, one module per PR, and adds rows here): auth (sessions, JWT, refresh), invitations, activity log, role module and permission checker, i18n helpers and shell components.
