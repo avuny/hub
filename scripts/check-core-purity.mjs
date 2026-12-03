@@ -11,6 +11,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
+import ts from "typescript"
 
 const LEDGER = "docs/decisions/0005-books-copies.md"
 const MANIFEST = "core.manifest.json"
@@ -52,44 +53,26 @@ function walk(root, dir, out) {
   }
 }
 
-// Remove comments, keeping line structure. A small state machine, not a regex: a
-// regex cannot tell a real comment from "//" inside a string or template literal,
-// which let forbidden code after such a string evade the checks (review on #30).
-// Strings and templates are kept verbatim; line comments drop to the newline;
-// block comments keep newlines. Unterminated strings/templates keep the rest as
-// code, which can over-report but never hides code from the checks.
+// Strip comments with TypeScript's real scanner (re-review on #30). A hand-written
+// scanner cannot tell a comment from "//" inside a string, a template literal or a
+// nested ${...} interpolation, which let forbidden code hide from the checks.
+// Comment tokens are blanked (newlines kept, so line numbers stay accurate);
+// everything else, whitespace and newlines between tokens included, is kept verbatim.
 export function stripComments(src) {
+  const scanner = ts.createScanner(ts.ScriptTarget.ESNext, /* skipTrivia */ false, ts.LanguageVariant.JSX, src)
   let out = ""
-  let state = "code" // code | line | block | single | double | template
-  let i = 0
-  while (i < src.length) {
-    const c = src[i]
-    const next = src[i + 1]
-    if (state === "code") {
-      if (c === "/" && next === "/") { state = "line"; i += 2; continue }
-      if (c === "/" && next === "*") { state = "block"; i += 2; continue }
-      if (c === "'") { state = "single" }
-      else if (c === '"') { state = "double" }
-      else if (c === "`") { state = "template" }
-      out += c; i += 1; continue
-    }
-    if (state === "line") {
-      if (c === "\n") { state = "code"; out += c }
-      i += 1; continue
-    }
-    if (state === "block") {
-      if (c === "*" && next === "/") { state = "code"; i += 2; continue }
-      if (c === "\n") out += c
-      i += 1; continue
-    }
-    // Inside a string or template literal: escapes keep both characters.
-    if (c === "\\") { out += c + (next ?? ""); i += 2; continue }
-    if ((state === "single" && c === "'") || (state === "double" && c === '"') || (state === "template" && c === "`")) {
-      state = "code"; out += c; i += 1; continue
-    }
-    if (c === "\n" && state !== "template") { state = "code"; out += c; i += 1; continue }
-    out += c; i += 1
+  let last = 0
+  for (let kind = scanner.scan(); kind !== ts.SyntaxKind.EndOfFileToken; kind = scanner.scan()) {
+    const start = scanner.getTokenStart()
+    const end = scanner.getTokenEnd()
+    out += src.slice(last, start)
+    const text = src.slice(start, end)
+    out += kind === ts.SyntaxKind.SingleLineCommentTrivia || kind === ts.SyntaxKind.MultiLineCommentTrivia
+      ? text.replace(/[^\n]/g, " ")
+      : text
+    last = end
   }
+  out += src.slice(last)
   return out
 }
 

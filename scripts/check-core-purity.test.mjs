@@ -87,8 +87,24 @@ test("rule 2 regression: forbidden API after a string containing // is still det
   }
 })
 
-test("stripComments keeps ordinary comment removal and line count with strings present", () => {
-  assert.equal(stripComments('const u = "https://example.test" // real comment\n'), 'const u = "https://example.test" \n')
-  assert.equal(stripComments('const t = `a\n//b\nc`; const x = 1 // gone\n'), 'const t = `a\n//b\nc`; const x = 1 \n')
+test("stripComments blanks real comments, keeps strings and templates, keeps line structure", () => {
+  const a = stripComments('const u = "https://example.test" // real comment\n')
+  assert.ok(a.startsWith('const u = "https://example.test"') && !a.includes("real comment"))
+  const b = stripComments("const t = `a\n//b\nc`; const x = 1 // gone\n")
+  assert.ok(b.includes("//b") && !b.includes("gone"))
   assert.equal(stripComments("a\n/* x\ny */\nb // c\n").split("\n").length, 5)
+})
+
+test("rule 2 regression: nested template literal with // inside an interpolation does not hide code (review on #30)", () => {
+  for (const src of [
+    'const t = `${true ? `a//b` : "x"}`; process.env.SECRET',
+    'const t = `${`${"//"}`}`; process.env.SECRET',
+    "const re = /a/; const u = 'a//b'; process.env.SECRET",
+  ]) {
+    assert.ok(run({ [FILE]: src + "\n" }).some((b) => b.includes("rule 2, platform API")), src)
+  }
+})
+
+test("a forbidden API inside a real comment is still ignored", () => {
+  assert.deepEqual(run({ [FILE]: "// process.env.X\n/* process.env.Y */\nexport const a = 1\n" }), [])
 })
