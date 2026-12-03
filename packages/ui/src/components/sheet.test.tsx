@@ -31,4 +31,15 @@ describe("SheetContent close label", () => {
     const el = <SheetContent>body</SheetContent>
     expect(el).toBeTruthy()
   })
+
+  it("positions the close control with a logical end offset for RTL", () => {
+    render(
+      <Sheet open>
+        <SheetContent closeLabel="إغلاق">body</SheetContent>
+      </Sheet>
+    )
+    const cls = screen.getByRole("button", { name: "إغلاق" }).className
+    expect(cls).toContain("end-3")
+    expect(cls).not.toContain("right-3")
+  })
 })
