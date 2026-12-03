@@ -1,0 +1,13 @@
+{
+  "extends": "@avuny/hub-typescript-config/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "paths": {
+      "@avuny/hub-ui/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "vitest.config.ts"]
+}
