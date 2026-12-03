@@ -42,10 +42,10 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/ui/src/components/input.tsx` | `packages/ui/src/components/input.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/label.tsx` | `packages/ui/src/components/label.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/popover.tsx` | `packages/ui/src/components/popover.tsx` | copied at books dev `686e379`; none |
-| `packages/ui/src/components/sheet.tsx` | `packages/ui/src/components/sheet.tsx` | copied at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui` |
+| `packages/ui/src/components/sheet.tsx` | `packages/ui/src/components/sheet.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; `closeLabel` prop injected (type-required while the close button shows), no hard-coded English "Close" |
 | `packages/ui/src/components/skeleton.tsx` | `packages/ui/src/components/skeleton.tsx` | copied at books dev `686e379`; none |
 | `packages/ui/src/components/table.tsx` | `packages/ui/src/components/table.tsx` | copied at books dev `686e379`; none |
-| `packages/ui/src/components/dialog.tsx` | `packages/ui/src/components/dialog.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; `closeLabel` prop injected for DialogContent and DialogFooter, no hard-coded English "Close" |
+| `packages/ui/src/components/dialog.tsx` | `packages/ui/src/components/dialog.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; `closeLabel` prop injected for DialogContent and DialogFooter (type-required while the close button shows), no hard-coded English "Close" |
 | `packages/ui/src/blocks/modal/index.tsx` | `packages/ui/src/blocks/modal/index.tsx` | adapted at books dev `686e379`; import scope `@workspace/ui` to `@avuny/hub-ui`; required `closeLabel` prop passed to DialogContent |
 | `packages/ui/src/blocks/multi-step/lib/steps.ts` | `packages/ui/src/blocks/multi-step/lib/steps.ts` | copied at books dev `686e379`; none |
 | `packages/ui/src/blocks/multi-step/lib/steps.test.ts` | `packages/ui/src/blocks/multi-step/lib/steps.test.ts` | copied at books dev `686e379`; none |
