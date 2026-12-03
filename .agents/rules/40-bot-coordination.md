@@ -8,6 +8,7 @@
 - Releases (`dev` to `main`) need Khaled's OK each time. Nothing deploys from a bot's own decision.
 - UI changes need inspected screenshots (desktop and mobile width, English and Arabic) attached to the PR. Tests alone are not enough for a screen.
 - Cross-bot notes go in issue comments addressed by bot number.
+- For any PR review, use `.agents/workflows/review-pr.md` and `.agents/skills/pr-review/SKILL.md`; the mandatory review constraints are in `.agents/rules/45-pr-review.md`. Keep findings and contributor requests in the GitHub PR record.
 
 ## Fleet Sync and Bot sync
 
