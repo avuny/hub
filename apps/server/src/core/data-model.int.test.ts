@@ -33,8 +33,9 @@ describe("identity data model (issue #6)", () => {
     await runMigrations(url)
   })
   afterAll(async () => {
-    await db.delete(coreUsers).where(like(coreUsers.email, "%@example.test"))
+    // Tenants first: members restrict user deletion, so users go last.
     await db.delete(coreTenants)
+    await db.delete(coreUsers).where(like(coreUsers.email, "%@example.test"))
     await close()
   })
 

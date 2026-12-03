@@ -73,7 +73,8 @@ export const coreTenantMembers = pgTable(
     id: id(),
     tenantId: tenantId(),
     kind: text("kind").notNull(),
-    userId: uuid("user_id").references(() => coreUsers.id, { onDelete: "set null" }),
+    // RESTRICT: a human member must keep its user (check below); users are soft-deleted via status.
+    userId: uuid("user_id").references(() => coreUsers.id, { onDelete: "restrict" }),
     name: text("name").notNull(),
     isOwner: boolean("is_owner").notNull().default(false),
     status: text("status").notNull().default("active"),

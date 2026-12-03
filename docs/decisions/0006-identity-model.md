@@ -13,8 +13,9 @@ at tenant or lower scopes, and hub-only access tokens and projects.
 
 1. **Global auth tables.** `core_users` and `core_sessions` carry no `tenant_id`. A user
    exists once across tenants; sessions are refresh-token based and store only the token
-   hash. Every other table has `tenant_id`, enforced by an integration test that lists
-   the schema.
+   hash. Users are never hard-deleted (status `deleted` instead): the members -> users
+   foreign key is RESTRICT so a human member can never lose its user row. Every other
+   table has `tenant_id`, enforced by an integration test that lists the schema.
 2. **Email and username are unique case-insensitively** (unique indexes on
    `lower(email)` / `lower(username)`). Usernames match `^[a-z0-9-]{3,32}$` and are
    global (Q12): invitations reference users by username.
