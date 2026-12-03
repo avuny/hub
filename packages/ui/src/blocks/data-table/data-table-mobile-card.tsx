@@ -1,4 +1,4 @@
-// copied from avuny/books packages/ui/src/blocks/data-table/data-table-mobile-card.tsx @ 686e379
+// adapted from avuny/books packages/ui/src/blocks/data-table/data-table-mobile-card.tsx @ 686e379: cards with onClick are focusable and activate on Enter/Space (owner review on hub #33)
 "use client"
 
 import type { ReactNode } from "react"
@@ -47,10 +47,21 @@ export function DataTableMobileCard({
         onClick && "cursor-pointer active:bg-muted/60",
         className
       )}
+      tabIndex={onClick ? 0 : undefined}
       onClick={
         onClick
           ? (event) => {
               if (isInteractiveTarget(event.target)) return
+              onClick()
+            }
+          : undefined
+      }
+      onKeyDown={
+        onClick
+          ? (event) => {
+              if (event.key !== "Enter" && event.key !== " ") return
+              if (isInteractiveTarget(event.target)) return
+              event.preventDefault()
               onClick()
             }
           : undefined
