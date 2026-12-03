@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "test": "vitest run --project unit --passWithNoTests",
     "test:int": "vitest run --project integration --no-file-parallelism",
-    "openapi:print": "tsx src/openapi-print.ts"
+    "openapi:print": "tsx src/openapi-print.ts",
+    "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "@avuny/hub-contracts": "workspace:*",

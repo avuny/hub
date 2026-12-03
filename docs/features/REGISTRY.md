@@ -4,6 +4,7 @@ One row per module. Update the row in the same commit that changes status. Statu
 
 | Module | Phase | Status | Issue | Spec | Progress | Tests | Notes |
 |---|---|---|---|---|---|---|---|
+| data-model | P1 | in-progress | #6 | [SPEC](../modules/data-model/SPEC.md) | [PROGRESS](../modules/data-model/PROGRESS.md) | [TEST-PLAN](../modules/data-model/SPEC.md#9-acceptance-criteria) | hub spec 3B, 3C, 4.1, 10, 11; identity and access tables, system-role seed |
 | host-ports | P1 | proposed | #17, spike #18 | [SPEC](../modules/host-ports/SPEC.md) | [PROGRESS](../modules/host-ports/PROGRESS.md) | [TEST-PLAN](../modules/host-ports/TEST-PLAN.md) | owner decision D9; ports and Workers and Node adapters |
 | workspaces | P1 | proposed | #9 | [SPEC](../modules/workspaces/SPEC.md) | [PROGRESS](../modules/workspaces/PROGRESS.md) | [TEST-PLAN](../modules/workspaces/TEST-PLAN.md) | hub spec 3B, 3C, 5.1; keys: tenant |
 | projects | P1 | proposed | #9 | [SPEC](../modules/projects/SPEC.md) | [PROGRESS](../modules/projects/PROGRESS.md) | [TEST-PLAN](../modules/projects/TEST-PLAN.md) | hub spec 3C, 5.1; keys: project |
