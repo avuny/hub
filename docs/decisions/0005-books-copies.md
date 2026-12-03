@@ -10,4 +10,6 @@ Origin: github.com/avuny/books, branch `dev`, commit `c402544` (2 Dec 2026). Rec
 | `packages/typescript-config/*`, `packages/eslint-config/base.js` | same paths | scope renamed |
 | `.agents/rules`, `AGENTS.md`, `docs/GIT.md`, `docs/TESTING.md` | same names | rewritten and pruned (no ERP rules) |
 
+| `packages/db/src/schema/core.ts` (members, roles, permissions, assignments) | `packages/db/src/schema/access-control/` (`role.ts`, `index.ts`) at dev `f9792354` | pattern copy only: organization became tenant; member/token xor assignment; system roles seeded from the contracts registry instead of code constants; `token_id` has no FK (core never depends on product tables, ADR 0006) |
+
 Not copied yet (P1 copies them, one module per PR, and adds rows here): auth (sessions, JWT, refresh), invitations, activity log, role module and permission checker, i18n helpers, form blocks and shell components.
